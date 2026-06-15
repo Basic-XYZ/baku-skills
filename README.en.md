@@ -28,6 +28,10 @@ This repository follows a flat skill layout similar to `khazix-skills`: each ski
 Use the [skills.sh](https://www.skills.sh/) command shape:
 
 ```bash
+# Choose a skill interactively
+npx skills add https://github.com/Basic-XYZ/baku-skills
+
+# Install one skill directly
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations

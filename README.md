@@ -42,13 +42,17 @@
 对外安装方式使用 [skills.sh](https://www.skills.sh/) 的命令形态：
 
 ```bash
+# 交互选择要安装的 skill
+npx skills add https://github.com/Basic-XYZ/baku-skills
+
+# 精确安装单个 skill
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-recovery
 ```
 
-把 `--skill` 换成要装的目录名，比如 `baku-design-system` 或 `baku-coding-discipline`。安装器应该只安装包含 `SKILL.md` 的那个 skill 目录，不要把整个仓库当成一个 skill。
+不带 `--skill` 时，安装器会让你选择要安装的 skill。带 `--skill` 时，会精确安装指定目录，比如 `baku-design-system` 或 `baku-coding-discipline`。
 
 在 Claude Code、Codex、OpenCode、OpenClaw 等支持 Skill 的 Agent 里，也可以直接说：
 
