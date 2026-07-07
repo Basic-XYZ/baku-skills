@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-4-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -33,6 +33,7 @@
 | [**baku-coding-discipline（编码纪律）**](#baku-coding-discipline编码纪律) | 写代码、修 bug、重构、审查时先收束目标和验证标准，避免 AI 乱猜和过度设计 | [SKILL.md](./baku-coding-discipline/SKILL.md) |
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
 | [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
+| [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
 | [**codex-history-recovery（Codex 历史恢复）**](#codex-history-recoverycodex-历史恢复) | 切换账号、API 或 provider 后，检查和恢复 Codex Desktop 本地历史可见性 | [SKILL.md](./codex-history-recovery/SKILL.md) |
 
 ---
@@ -49,6 +50,7 @@ npx skills add https://github.com/Basic-XYZ/baku-skills
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
+npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-recovery
 ```
 
@@ -103,6 +105,37 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 它适合做全局 skill，因为几乎每个代码仓库都能用；也适合复制进项目 `.agents/skills`，让团队把这套工作纪律和项目代码一起维护。
 
 → [SKILL.md](./baku-coding-discipline/SKILL.md) · [模式路由](./baku-coding-discipline/references/mode-routing.md) · [成熟度清单](./baku-coding-discipline/references/maturity-checklist.md)
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>
+
+### baku-mind-cleaner（思路整理）
+
+> *"先把脑子里的东西分出来，再只抓一个能立刻开始的小动作。"*
+
+这个 skill 用来处理需求和事项太多、思路很乱、不知道先做什么的状态。它不做完整项目管理，也不接管代码实现或调试任务；它先接住用户的杂乱输入，再把内容分成可行动、需澄清、等待依赖、项目块、噪音/担忧和可暂缓项，最后推荐一个 5-30 分钟内能推进的下一步。
+
+**它会做什么**
+
+- 把一大段杂乱描述拆成可行动、需澄清、等待依赖和可暂缓项
+- 按紧急性、重要性、阻塞性、能量匹配和完成成本判断优先级
+- 找出最值得先动的一件事
+- 给出动作、原因、完成标准和预计时间
+- 在用户明确要求导出时，输出结构化待办 JSON
+
+**怎么触发**
+
+```text
+我脑子很乱，不知道先做什么
+帮我把这些事整理成待办
+我卡住了，帮我拆一下下一步
+把这段话整理成优先级和行动清单
+```
+
+→ [SKILL.md](./baku-mind-cleaner/SKILL.md)
 
 </td></tr>
 </table>
@@ -228,6 +261,8 @@ baku-skills/
 │   ├── agents/
 │   ├── assets/
 │   └── references/
+├── baku-mind-cleaner/
+│   └── SKILL.md
 ├── codex-history-recovery/
 │   ├── SKILL.md
 │   ├── README.md
