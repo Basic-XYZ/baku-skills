@@ -14,11 +14,16 @@ REQUIRED_FILES = [
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "references/ai-coding-antipatterns.md",
+    "references/architecture-patterns.md",
     "references/code-style.md",
     "references/frontend-ui-work.md",
     "references/mode-routing.md",
     "references/maturity-checklist.md",
+    "references/module-boundary-design.md",
+    "references/readability-review.md",
     "references/related-skills.md",
+    "references/reliability-checklist.md",
+    "scripts/check_code_complexity.py",
 ]
 SECRET_PATTERNS = [
     re.compile(r"gh[oprsu]_[A-Za-z0-9_]{20,}"),
@@ -46,6 +51,13 @@ REQUIRED_TEXT = {
         "## 测试必须能发现缺陷",
         "## 禁止硬编码查找表实现",
         "## 调试日志生命周期",
+    ],
+    "references/architecture-patterns.md": [
+        "## 使用时机",
+        "Strategy / Policy",
+        "Adapter / Integration",
+        "Registry",
+        "## 反模式",
     ],
     "references/code-style.md": [
         "## 优先级",
@@ -84,10 +96,27 @@ REQUIRED_TEXT = {
         "## 目录",
         "## 日常工作的压缩门禁",
     ],
+    "references/module-boundary-design.md": [
+        "## 目录",
+        "## 开始前输出",
+        "## 依赖方向",
+        "## 扩展检查",
+    ],
+    "references/readability-review.md": [
+        "## 主流程",
+        "## 命名与接口",
+        "## 新人可理解性",
+    ],
     "references/related-skills.md": [
         "Matt Pocock skills",
         "Karpathy guidelines",
         "skills.sh 风格命令",
+    ],
+    "references/reliability-checklist.md": [
+        "## 外部调用",
+        "超时",
+        "幂等",
+        "## 证据",
     ],
 }
 

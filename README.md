@@ -104,7 +104,7 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 
 它适合做全局 skill，因为几乎每个代码仓库都能用；也适合复制进项目 `.agents/skills`，让团队把这套工作纪律和项目代码一起维护。
 
-→ [SKILL.md](./baku-coding-discipline/SKILL.md) · [模式路由](./baku-coding-discipline/references/mode-routing.md) · [成熟度清单](./baku-coding-discipline/references/maturity-checklist.md)
+→ [SKILL.md](./baku-coding-discipline/SKILL.md) · [模式路由](./baku-coding-discipline/references/mode-routing.md) · [模块边界](./baku-coding-discipline/references/module-boundary-design.md) · [设计模式](./baku-coding-discipline/references/architecture-patterns.md) · [稳定性清单](./baku-coding-discipline/references/reliability-checklist.md) · [成熟度清单](./baku-coding-discipline/references/maturity-checklist.md)
 
 </td></tr>
 </table>

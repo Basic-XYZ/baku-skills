@@ -18,6 +18,7 @@
 - 识别静默 fallback、catch-all、弱测试、假实现和调试日志误删等 AI 编码反模式
 - 规划或执行重构
 - 约束编码规范、命名、注释和公共接口可维护性
+- 设计多模块需求、模块边界、稳定性和扩展点
 - 先研究、只排查、先方案、不要执行的只读任务
 - UI、前端实现、原型、视觉还原或设计系统相关编码任务
 - 降低复杂度，避免推测性过度设计
@@ -30,6 +31,10 @@
 - 用户要求只读或先方案时，禁止改代码、跑有副作用命令或顺手修复。
 - 猜测前先读相关代码、测试和项目规范。
 - 为任务选择一个主模式。
+- 非微小需求先输出模块职责和依赖方向；不得默认“一个需求 = 一个文件”，也不得把多个需求堆进一个业务文件。
+- 存在多种算法、外部实现或扩展变体时，评估 Strategy、Policy、State Machine、Adapter、Registry 和 Factory；禁止为炫技套模式。
+- 涉及外部依赖时检查超时、重试、幂等、并发、事务、部分失败、回滚和兼容策略。
+- 主流程不得写成混合校验、I/O、转换和副作用的流水账。
 - 先解析相关 skill：已安装就使用，安全且支持安装时就安装，否则回退到内置规则。
 - 优先用满足可观察行为的最小实现。
 - 每一行改动都能追溯到用户请求或验证需要。
@@ -100,10 +105,15 @@ ln -s /path/to/baku-coding-discipline ~/.agents/skills/baku-coding-discipline
 │   ├── ai-coding-antipatterns.md
 │   ├── code-style.md
 │   ├── frontend-ui-work.md
+│   ├── architecture-patterns.md
+│   ├── module-boundary-design.md
+│   ├── reliability-checklist.md
+│   ├── readability-review.md
 │   ├── maturity-checklist.md
 │   ├── related-skills.md
 │   └── mode-routing.md
 └── scripts/
+    ├── check_code_complexity.py
     └── validate.py
 ```
 
@@ -118,6 +128,14 @@ python3 scripts/validate.py
 ```
 
 脚本会检查必需文件、skill frontmatter、本地 Markdown 链接、关键协议段落和明显的疑似密钥。
+
+检查业务源码的文件、类、方法和复杂度信号：
+
+```bash
+python3 scripts/check_code_complexity.py /path/to/project --strict
+```
+
+按项目实际情况排除生成代码、模板和工具脚本；这个脚本是复杂度预警，不替代职责和模块边界审查。
 
 ## 设计说明
 
