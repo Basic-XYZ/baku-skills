@@ -3,7 +3,7 @@ name: baku-illustrations
 description: 生成中文中心配图、带字解释图、概念拆解图、流程/循环/分层/对比图、图表美化和文章/PPT/卡片配图。用于用户要求配图、正文配图、解释图、图解插画、汇报配图、内容配图、shot list、生成插图、手绘风插图、手绘 3D 或 3D 材质插图时；支持 handdrawn、handdrawn-3d、material-3d 三种渲染模式，并使用 Baku Design System 色系、短中文标签、安全边距和小比例辅助角色规则。
 ---
 
-# Material Illustrations
+# Baku 中心配图
 
 为中文文章、PPT、卡片、知识库、教程、复盘和产品说明生成“中心配图”。这类图是可嵌入正文或版式里的视觉资产，不是整页海报、PPT 页面或个人 IP 人像。
 
