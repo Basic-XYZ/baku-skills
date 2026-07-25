@@ -27,6 +27,7 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - 一个提交只表达一个清晰、可回滚的意图，标题说明结果，正文说明动机、影响和验证。
 - 可以采用 Conventional Commits，例如 `feat(scope): add capability`；常见类型包括 `feat`、`fix`、`refactor`、`docs`、`test`、`perf`、`build`、`ci` 和 `chore`，不要用 `feature` 代替 `feat`。
 - 分支同步、提交标题语言、emoji、scope 命名、推送门禁和是否允许强制推送属于项目约束，按当前仓库的 `AGENTS.md` 执行。
+- 涉及提交、push、worktree 或分支归属时，必须先读取 [git-worktree-guardrails.md](references/git-worktree-guardrails.md)，再执行只读核对、提交范围确认和 push 前门禁。
 
 ## 模式路由
 
@@ -48,6 +49,7 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - [module-boundary-design.md](references/module-boundary-design.md)：非微小需求开始前，输出模块职责、依赖方向、公共契约和扩展路径。
 - [reliability-checklist.md](references/reliability-checklist.md)：涉及外部依赖、并发、事务、重试、回滚或数据兼容时，逐项检查稳定性风险。
 - [readability-review.md](references/readability-review.md)：审查流水账、命名、控制流、隐式状态和新人可理解性。
+- [git-worktree-guardrails.md](references/git-worktree-guardrails.md)：涉及提交、push、分支、worktree、远端同步或用户询问“会提交到哪里”时读取，避免错误目录、错误分支和误推送。
 - [frontend-ui-work.md](references/frontend-ui-work.md)：涉及 UI、前端实现、原型、视觉还原、Figma / 截图 / URL 到代码、设计系统或用户界面改动时读取；普通非 UI 编码任务不要加载。
 
 ## 文档同步门禁（代码变更后的强制步骤）

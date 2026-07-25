@@ -20,6 +20,7 @@
 - 约束编码规范、命名、注释和公共接口可维护性
 - 设计多模块需求、模块边界、稳定性和扩展点
 - 代码变更后判断并同步受影响的项目文档
+- 提交、push、分支归属、worktree 和远端同步前的安全核对
 - 先研究、只排查、先方案、不要执行的只读任务
 - UI、前端实现、原型、视觉还原或设计系统相关编码任务
 - 降低复杂度，避免推测性过度设计
@@ -38,6 +39,7 @@
 - 主流程不得写成混合校验、I/O、转换和副作用的流水账。
 - 代码、配置、SQL、接口、状态或用户可见行为变更后，必须判断是否影响 README、接口契约、架构说明、运行手册或交接文档。
 - 如果项目文档受影响，使用 `neat-freak` 做最小必要同步；如果无影响，最终说明检查范围和理由。
+- 涉及提交、push、worktree 或分支归属时，先确认仓库根目录、当前分支、upstream、工作区状态和提交范围。
 - 先解析相关 skill：已安装就使用，安全且支持安装时就安装，否则回退到内置规则。
 - 优先用满足可观察行为的最小实现。
 - 每一行改动都能追溯到用户请求或验证需要。
@@ -112,6 +114,7 @@ ln -s /path/to/baku-coding-discipline ~/.agents/skills/baku-coding-discipline
 │   ├── module-boundary-design.md
 │   ├── reliability-checklist.md
 │   ├── readability-review.md
+│   ├── git-worktree-guardrails.md
 │   ├── maturity-checklist.md
 │   ├── related-skills.md
 │   └── mode-routing.md
