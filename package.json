@@ -2,7 +2,7 @@
   "name": "baku-skills",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal skill repository and local skill installer.",
+  "description": "Personal skill repository and global Agent Skill manager.",
   "bin": {
     "skills": "bin/skills.js"
   },
@@ -10,6 +10,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "check": "node bin/skills.js --help"
+    "check": "node bin/skills.js --help",
+    "serve": "node bin/skills.js serve",
+    "test": "node --test test/skill-manager.test.js"
   }
 }

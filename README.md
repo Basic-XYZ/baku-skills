@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -34,6 +34,7 @@
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
 | [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
 | [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
+| [**baku-skill-manager（Skill 管理）**](#baku-skill-manager-skill-管理) | 统一认领、更新、三方合并、软链接和卸载全局 Agent Skill | [SKILL.md](./baku-skill-manager/SKILL.md) |
 | [**codex-history-recovery（Codex 历史恢复）**](#codex-history-recoverycodex-历史恢复) | 切换账号、API 或 provider 后，检查和恢复 Codex Desktop 本地历史可见性 | [SKILL.md](./codex-history-recovery/SKILL.md) |
 
 ---
@@ -62,11 +63,77 @@ npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-re
 帮我安装这个 skill：https://github.com/Basic-XYZ/baku-skills/tree/main/<skill-name>
 ```
 
+## 全局 Skill 管理
+
+官方 `npx skills add` 仍然可以作为安装入口。安装完成后，让 Codex 使用 `baku-skill-manager` 认领现有目录：
+
+```bash
+# 在本仓库本地启用 manager CLI（只需执行一次）
+npm link
+
+# 认领官方安装的现有 Skill；默认整理为 .agents 真实目录 + Codex 软链接
+skills adopt --skill <skill-name>
+
+# 如果需要纳入上游更新，显式提供来源
+skills adopt --skill <skill-name> --source <owner/repo>
+
+# 检查和预览更新
+skills status <skill-name>
+skills check <skill-name>
+skills diff <skill-name>
+
+# 更新会保留本地改动；批量更新必须显式 --all
+skills update <skill-name>
+skills update --all
+
+# 挂载到 Claude Code
+skills link <skill-name> --agent claude
+
+# 启动本地 Skill 管理页面
+skills serve
+
+# 从 Codex 本地会话导入结构化 Skill 使用记录（幂等）
+skills usage sync
+```
+
+manager 只管理用户目录下的全局 Skill：
+
+```text
+~/.agents/skills       # 唯一真实安装目录
+~/.codex/skills        # Codex 软链接
+~/.claude/skills       # Claude Code 软链接
+~/.agents/.manager     # registry、source cache、session 和备份
+```
+
+更新不会无脑覆盖本地修改。manager 会保存本地 commit，尝试三方合并；冲突会保留可恢复 session。卸载前会备份本地改动，默认删除所有 Agent 链接和 canonical 安装；备份需要手动清理。
+
+`skills serve` 会启动绑定 `127.0.0.1:43127` 的本地管理页面（可用 `--port` 覆盖）：Skill 按 Codex 本地会话中的累计使用次数降序排列，分组按组内最近 60 天使用次数降序排列，并显示 GitHub/local 来源；页面支持按名称、分组和 local/remote 来源筛选，可修改分组名称、展开/收起分组、批量同步已绑定云端 Skill，以及通过 skills.sh 为本地 Skill 初始化云端来源。更新、批量操作和移除各需确认一次。Codex 使用记录同步、云端批量同步和云端初始化均立即返回并在后台任务中执行，页面刷新后会自动恢复任务状态。`skills usage sync` 会只读扫描 `~/.codex/sessions` 和 `~/.codex/archived_sessions`，导入结构化 Skill 触发事件，不用文件访问时间推断。历史 Manager 手动事件不会计入展示统计。
+
+Codex 个人资料页中的热门 Skill 数字属于账户级分析口径，可能与本地可解析的会话事件不同，manager 不会把两种口径混在一起。
+
+初始化扫描会排除 `.DS_Store`、`.agents`、`.claude`、`.packages`、`.playwright` 和 `.system`，避免把安装器和运行时目录误认成 Skill。
+
 ---
 
 ## Skills
 
 <a id="skills"></a>
+
+<table>
+<tr><td>
+
+### baku-skill-manager（Skill 管理）
+
+> *"只维护一份真实 Skill，让多个 Agent 共享同一个可审计版本。"*
+
+这个 skill 是全局 Skill manager 的自然语言入口。它把官方安装后的目录认领到 `~/.agents/skills`，将 Codex 和 Claude Code 的目录改成软链接，并通过本机 registry/source cache 记录来源、commit、本地改动和更新 session。
+
+它不会猜测未知来源，也不会静默覆盖本地修改。没有准确 GitHub 来源的 Skill 只能作为 `local-only` 管理；确认来源后才允许检查和更新。
+
+→ [SKILL.md](./baku-skill-manager/SKILL.md)
+
+</td></tr>
+</table>
 
 <table>
 <tr><td>
