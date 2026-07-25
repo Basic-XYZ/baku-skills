@@ -1,30 +1,25 @@
-# Baku Illustrations
+# baku-illustrations
 
-Baku/Basic-XYZ 的个人风格正文配图 skill。这个 skill 的结构和迁移方法借鉴自 Ian 的开源项目 [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations)。
+一个用于中文文章、PPT、卡片和报告的中心配图 skill。它参考了开源仓库 [op7418/guizang-material-illustration](https://github.com/op7418/guizang-material-illustration) 的人物、角色和布局方法：主体优先是概念物件、流程、机制模型或图表；人物只作为小型辅助角色，不做个人 IP 主角。
 
-它借鉴了参考仓库的组织方式：`SKILL.md` 控制工作流，`references/` 拆出风格、角色、构图、prompt 和 QA，`assets/` 放校准素材。但它不是参考仓库换皮；核心已经换成 Baku 自己的个人 IP、暖纸工作台、克制手绘线条和工程证据链气质。
+它也保留手绘方向，支持三种可切换模式：
 
-它也参考了 [guizang-material-illustration](https://github.com/op7418/guizang-material-illustration) 的“中心配图”思路：图要服务文章、PPT 或卡片里的中间视觉资产，使用短标签、安全边距和完整主体；Baku 只做小型操作者和个人识别点，不抢走概念物件的位置。
+- `handdrawn`：纸面、铅笔、马克笔、手绘线条，默认适合正文配图。
+- `handdrawn-3d`：手绘线条加轻微体积和手工模型质感。
+- `material-3d`：3D 中心模型布局，加 Baku Workbench 色系、黑色轮廓、暖纸/Field/Ink 材质和 Baku Yellow 主强调。
 
 ## 适合做什么
 
-- 为中文文章、博客、知识库、教程、复盘生成 16:9 正文配图。
+- 为中文正文、博客、知识库、教程、复盘生成配图。
 - 先给 shot list，判断哪些段落值得配图。
-- 把流程、证据链、系统局部、前后对比、角色状态和方法分层变成可读插图。
-- 在图里使用 Baku 个人 IP 承担核心动作，但人物保持小比例，避免变成人像海报。
+- 把流程、循环、系统局部、前后对比、分层、机制和数据图变成可读的中心插图。
+- 生成带短中文标签的解释图，并控制人物只占小比例。
 
-## 和参考仓库的差异
+## 和参考仓库的关系
 
-[ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) 的核心是“纯白、极简、黑色怪诞小角色、少量红橙蓝批注”。
+本 skill 借鉴 [guizang-material-illustration](https://github.com/op7418/guizang-material-illustration) 的核心思路：图片服务内容表达，不承担整页排版；使用安全边距、完整主体、短中文标签、简洁构图和材质化中心模型。
 
-Baku 版本继续沿用这种迁移思路，但把风格换成：
-
-- Baku 个人 IP：圆框眼镜、中长黑发、黑 T、电脑和笔记工作台。
-- 暖纸背景、Ink 黑线条、Baku Yellow 记忆点。
-- Signal Green / Work Blue / Amber / Vermilion 只做少量状态和风险批注。
-- 更强调工程判断、证据链、最小可行动作和真实工作台气质。
-- 彩色蜡笔/马克笔纹理。
-- 人物默认只是 8%-18% 的小型操作者，画面主角是被解释的概念物件、流程关系或证据结构。
+当前版本不保留固定个人头像、程序员个人工作台叙事或任何固定角色 IP。角色只是中性的辅助操作者、观察者或比例尺；色彩默认使用 Baku Design System，避免回到纯白/灰白的通用归藏 studio 观感。
 
 ## 安装
 
@@ -32,6 +27,12 @@ Baku 版本继续沿用这种迁移思路，但把风格换成：
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 ```
 
-## 想做你自己的版本
+## 想做自己的版本
 
-看 [personal-style-skill-guide.md](./references/personal-style-skill-guide.md)。关键不是改名，而是一起替换角色 IP、风格 DNA、构图语法、prompt 模板、QA 标准和 README 说明。
+如果你觉得这个配图 skill 好用，可以用同样方法制作个人版本：不要只改名字，而要同时替换视觉系统、角色比例、构图模式、prompt 模板、QA 标准和 README 说明。最小步骤是：
+
+1. 收集 6-12 张你喜欢的风格参考和反例。
+2. 写清楚默认画幅、用途、主体类型、角色比例和禁忌。
+3. 把 `references/style-dna.md` 改成你的线条、材质、颜色和模式规则。
+4. 把 `references/character-system.md` 改成你的角色规则，或明确不使用固定角色。
+5. 把 `references/prompt-template.md` 和 `references/qa-checklist.md` 一起改干净，避免旧风格残留。

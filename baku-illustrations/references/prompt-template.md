@@ -1,69 +1,124 @@
-# 生图提示词模板
+# Prompt Template
 
-每张图单独生成。根据正文内容替换变量，不要把多张图拼在一起。
+每张图单独生成。先选择构图模式和渲染模式，再填模板。不要把多张图拼在一张里。
+
+## Base Shell
 
 ```text
-Generate one standalone 16:9 horizontal Chinese article illustration.
+Use case: stylized-concept
+Asset type: {16:9 / wide horizontal 1.9:1 / 1:1} labeled supporting illustration for {article / PPT / report / social card / documentation}.
 
-Visual DNA:
-Warm paper background close to #F7F4EA, clean and spacious. Hand-drawn ink line art using #161A22, slightly imperfect pencil/marker lines, restrained paper-note texture, lots of blank space. Calm engineering workbench mood, not a marketing illustration. Use sparse handwritten Chinese annotations in short phrases. Add limited accents from Baku Yellow #F6D21F, Signal Green #18A058, Work Blue #2563EB, Amber #D97706, and Vermilion #D64B3A. No blue-purple gradients, no glassmorphism, no stock-photo background, no dense UI, no commercial SaaS vector style, no PPT infographic look, no cute mascot poster, no children's illustration.
+Primary request:
+{用英文清楚描述这张图的概念、机制、流程、图表或场景隐喻。主角必须是概念物件、流程关系、图表、机制模型或文本场景，不是人物。}
 
-Recurring IP character required:
-Baku, an East Asian male-presenting adult programmer character with short-to-medium fluffy layered black hair, natural messy fringe or subtle side-swept fringe, no center part, round thin-frame glasses, plain black T-shirt, slim natural oval face, adult neck and shoulder proportions, calm focused expression. Prefer 2D crayon, pencil, sticker-like hand-drawn, or warm watercolor character rendering. Baku must perform one core action such as attaching a label, pulling a thread, checking a card, repairing a connector, or handing off a result. Keep Baku as a small operator or scale cue at the side/bottom of the scene, about 8%-18% of the canvas and never more than about 22%, not a large bust portrait. Make him reliable, restrained, thoughtful, and work-focused, not chibi, not toy-like, not influencer-like, not round-faced, not chubby-cheeked, not a default 3D mascot.
+Visual mode:
+{handdrawn / handdrawn-3d / material-3d}
 
-Theme:
-{正文配图主题}
+Chinese labels:
+Add {3-5} short Simplified Chinese labels as clean horizontal callouts inside the illustration: "{标签1}", "{标签2}", "{标签3}", "{标签4}", "{可选标签5}". Place each label near the matching object; keep labels large, high-contrast, readable, and away from edges. No other text.
 
-Structure type:
-{结构类型：Workflow / 证据链 / 系统局部 / 前后对比 / 角色状态 / 工作台隐喻 / 方法分层 / 地图路线}
+Style/medium:
+{粘贴对应 mode snippet}
 
-Core idea:
-{这张图要表达的核心意思}
+Composition/framing:
+Use a {构图模式：cycle / pipeline / hub-and-spoke / before-after / layer stack / data-first scene / scientific mechanism / text scene}. The main concept object or relationship carries most visual weight, about 55%-75% of the composition. Full subject visible, centered vertically, generous safe margins on all sides, no crop. Designed as a central illustration asset, not a full slide or poster.
 
-Composition:
-{具体画面：主要概念物件是什么、信息如何流动、Baku 作为小型操作者在哪里做什么}
+Character use:
+Characters are optional and must be small neutral helper figures only. If a character appears, keep it at the side/bottom, about 5%-12% of the canvas, never more than 15%, performing a useful action such as pointing, checking, moving a card, pulling a line, or observing scale. No fixed personal IP, no avatar, no portrait.
 
-Suggested elements:
-{元素1} / {元素2} / {元素3} / {元素4}
-
-Chinese handwritten labels:
-{标注词1} / {标注词2} / {标注词3} / {标注词4} / {可选标注词5}
-
-Color use:
-Ink for line art and text. Paper for background. Baku Yellow only for the main memory accent such as a sticky note or lamp glow. Work Blue for tool/system/AI state. Signal Green for pass/ready/result. Amber for main path/time/risk. Vermilion only for warnings or hard problems.
+Baku color system:
+Use Baku Design System colors instead of a white Guizang studio palette. Default background is warm Paper #F7F4EA or a dark Ink #161A22 workbench surface, not pure white. Use Ink #161A22 for outlines/text, Field #E9E2D0 for panels and bases, Warm White #FFFDF6 only for small label plates or paper cards, Baku Yellow #F6D21F as the main memory accent, Work Blue #2563EB for action/system focus, Signal Green #18A058 for success, Amber #D97706 for risk/time, and Vermilion #D64B3A only for small warnings. Keep the ratio close to Ink/Paper/Warm White/Field 70%, Baku Yellow 15%, Blue/Green 10%, Amber/Vermilion 5%.
 
 Constraints:
-One image explains only one core structure. The main conceptual object, diagram model, workbench device, or labeled relationship should carry most visual weight, around 45%-65% of the composition. Baku should be much smaller than the concept object, usually 8%-18% of canvas, never a large character portrait. Preserve at least 30% blank space and generous safe margins on all sides. Use 3-5 short handwritten Chinese labels when possible, at most 5-8. Keep labels horizontal, readable, near matching objects, and away from edges. Do not write a title in the top-left corner. Do not write the structure type on the image. Do not make it a formal diagram, course slide, dashboard, UI mockup, or dense explainer. Do not use center-parted hair, round chubby face, balloon cheeks, toy-like 3D head, oversized doll eyes, or soft 3D mascot style unless explicitly requested. Do not make Baku a big bust portrait, giant face, or central poster character. Do not copy Xiaohei, Buer, or Guizang compositions; invent a fresh Baku workbench metaphor for this specific article. It should be clear, useful, calm, and personal, with just enough visual wit to be memorable.
+No personal avatar, no fixed IP character, no large person, no logo, no watermark, no fake app chrome, no page title, no decorative blobs, no gradient background, no dense legend, no paragraph text, no unrelated English words. Do not make the image dominated by pure white or generic gray-white 3D surfaces. Do not make a full PPT page, dashboard, UI screenshot, marketing poster, cute mascot scene, or abstract decoration. The illustration must explain this specific source content.
 ```
 
-## 图像编辑提示
+## Mode Snippets
 
-去掉左上角标题：
+### handdrawn
 
 ```text
-Edit the provided image. Remove only the handwritten title "{要删除的文字}" and its underline from the top-left corner. Fill that area with the same warm clean paper background, matching the surrounding blank area. Preserve everything else exactly: Baku character, labels, paths, line style, composition, aspect ratio, and image quality. Do not add any new text or objects.
+Style/medium: clean hand-drawn explanatory illustration using the Baku palette: warm Paper #F7F4EA or Ink #161A22 paper surface, black pencil and fine marker line art, slightly imperfect strokes, light paper texture, Field #E9E2D0 blocks, Baku Yellow #F6D21F highlights, small Work Blue #2563EB / Signal Green #18A058 status marks. Keep it readable and structured, not white, not messy, not childish.
 ```
 
-让 Baku 更明确参与动作：
+### handdrawn-3d
 
 ```text
-Regenerate this illustration with the same core meaning and simple layout, but make Baku more clearly involved in the conceptual action while staying small. He should be a side/bottom operator, about 8%-18% of the canvas, checking evidence, connecting notes, repairing a chain, sorting inputs, or handing off the result. The main concept object or relationship should remain the largest visual subject. Keep the warm paper background, restrained hand-drawn style, sparse Chinese annotations, generous safe margins, and engineering workbench mood.
+Style/medium: hand-drawn 3D Baku workbench model illustration, black sketch outlines over simple physical forms, paper-cut / foam board / clay / wood block material feeling, soft contact shadows, warm Paper #F7F4EA or dark Ink #161A22 tabletop background, Field #E9E2D0 model bases, Baku Yellow #F6D21F as the main accent. Keep the hand-drawn line quality visible; avoid white studio look and toy-like mascot rendering.
 ```
 
-缩小人物占比：
+### material-3d
 
 ```text
-Regenerate the same illustration, but reduce Baku's size substantially. Baku should be a small operator or scale cue at the side or bottom, about 8%-18% of the canvas and never a large bust portrait. Give the main visual weight to the concept object, workbench device, chart, evidence board, or flow relationship. Preserve all labels, keep them readable and away from edges, and keep the full subject visible with generous safe margins.
+Style/medium: clean Baku Workbench material 3D illustration, warm Paper #F7F4EA or dark Ink #161A22 workbench background, black ink outlines, Field #E9E2D0 and Warm White #FFFDF6 physical surfaces, Baku Yellow #F6D21F as the main accent with small Work Blue #2563EB or Signal Green #18A058 state marks, soft studio light, mild contact shadows, calm analytical mood. Diagram objects feel like small physical models, not flat app UI, and the image must not read as a white generic studio render.
 ```
 
-修正人物过圆或中分：
+## Pattern Inserts
+
+### Cycle
 
 ```text
-Edit or regenerate the illustration while preserving the same concept and composition. Make Baku closer to the preferred 2D hand-drawn character direction: short-to-medium fluffy layered black hair with messy fringe or subtle side-swept fringe, no center part, round thin-frame glasses, slim natural oval face, adult proportions, plain black T-shirt, calm focused expression. Avoid round chubby face, balloon cheeks, oversized doll eyes, toy-like 3D head, and soft 3D mascot rendering. Keep the warm paper / crayon / pencil hand-drawn style and all conceptual labels.
+Primary request: {Concept} shown as a simple cycle. Arrange {object A}, {object B}, {object C}, and {object D} around a circular arrow path so the viewer sees how work repeats and returns to the start.
 ```
 
-降低 PPT 感：
+### Pipeline
 
 ```text
-Regenerate this illustration with fewer boxes, fewer arrows, and no formal diagram title. Turn the structure into a small hand-drawn workbench scene with Baku actively manipulating physical notes, wires, folders, or tools. Keep only 3-5 short Chinese labels and leave more empty space.
+Primary request: {Concept} shown as a left-to-right pipeline. A clear input object enters on the left, passes through {step 1 object}, {step 2 object}, and {step 3 object}, then exits as a completed result on the right.
+```
+
+### Hub-and-Spoke
+
+```text
+Primary request: {Concept} shown as a central routing hub. Incoming items arrive from the left, the hub splits them into several branches, and the branches merge into a reviewed output on the right.
+```
+
+### Before/After
+
+```text
+Primary request: {Concept} shown as a before-and-after transformation. The left side shows {old state} as messy or unresolved, the center shows {intervention}, and the right side shows {new state} as organized and complete.
+```
+
+### Layer Stack
+
+```text
+Primary request: {Concept} shown as a vertical stack of physical layers. Each layer is a material slab, sheet, drawer, or plate with one short Chinese label beside it.
+```
+
+## Repair Prompts
+
+### 缩小人物
+
+```text
+Regenerate the same illustration with the same concept and labels, but make every character much smaller. Characters should be optional small helper figures at the side or bottom, about 5%-12% of the canvas and never more than 15%. Give the main visual weight to the concept object, mechanism, flow, chart, or material model. Keep labels readable and preserve generous safe margins.
+```
+
+### 去掉个人 IP 感
+
+```text
+Regenerate the illustration without any fixed personal IP, avatar, portrait, recognizable influencer/programmer character, or mascot. Use only neutral small helper figures if needed, and make the main subject a clear explanatory model or flow.
+```
+
+### 切换为手绘
+
+```text
+Regenerate this illustration in handdrawn mode using the Baku palette: Paper #F7F4EA or Ink #161A22 background, black pencil and marker lines, Field #E9E2D0 blocks, Baku Yellow #F6D21F highlights, slightly imperfect hand-drawn strokes, short readable Chinese labels, no white studio look, no 3D toy look, no personal avatar.
+```
+
+### 切换为手绘 3D
+
+```text
+Regenerate this illustration in handdrawn-3d mode: a small Baku workbench physical model with paper-cut, foam board, clay, or wood block forms, Paper #F7F4EA or Ink #161A22 background, Field #E9E2D0 bases, Baku Yellow #F6D21F main accents, visible hand-drawn black outlines, soft contact shadows, short Chinese labels, and no large character.
+```
+
+### 切换为材质 3D
+
+```text
+Regenerate this illustration in material-3d mode: clean Baku Workbench 3D material model, Paper #F7F4EA or Ink #161A22 workbench background, black ink outlines, Field #E9E2D0 and Warm White #FFFDF6 surfaces, Baku Yellow #F6D21F as the main accent, soft studio light, full subject visible, no crop, no personal avatar, no white generic studio render.
+```
+
+### 修中文标签
+
+```text
+Regenerate the same illustration with the same composition and style, but make the Chinese labels exactly: "{标签1}", "{标签2}", "{标签3}", "{标签4}". Use large horizontal callouts on quiet white areas, high contrast, readable, away from all edges. No other text.
 ```
