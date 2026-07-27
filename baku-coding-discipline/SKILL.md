@@ -11,6 +11,22 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 
 这个 skill 是总入口，不是把所有规则都硬套一遍。简单改动走轻量路径；行为变化、bug、重构和审查走对应模式。它也不替代项目自己的 `AGENTS.md`、测试策略或代码规范；如果有冲突，优先遵守用户明确要求和当前仓库规范。
 
+## 执行分组
+
+按下面九个环节组织任务；第 3、4、7、8、9 步按需触发，不要求每个任务完整走一遍：
+
+1. **边界与授权**：确认目标、非目标、成功标准、只读边界和副作用授权。
+2. **代码与事实理解**：读取当前代码、测试、规范、接口、数据模型和领域术语。
+3. **方案、Spec 与设计确认**：复杂需求才启用 `to-spec`、`batch-grill-me`、`grill-with-docs`。
+4. **任务拆分与执行切片**：大功能或重构才启用 `to-tickets`，拆成可独立验证的纵向切片。
+5. **代码实现**：按功能、故障或重构模式小步修改，遵守模块、接口、命名和注释门禁。
+6. **测试、审查与质量验证**：运行类型检查、测试和 review，检查 AI 编码反模式和文档影响。
+7. **编码完成后的架构复盘**：非微小改动完成后，按需提出架构改进候选；不自动重构。
+8. **文档、知识与交接收尾**：代码影响文档时联动 `neat-freak`；需要中断或移交时读取 handoff 规则。
+9. **Git、Worktree 与交付核对**：涉及提交、冲突、分支或 push 时读取 Git 护栏。
+
+主链路是“理解 → 实现 → 验证 → 收尾”。方案、拆票和架构复盘是受条件控制的辅助环节，不是普通编码任务的固定前置流程。
+
 ## 第一步
 
 开始编码前先完成这四件事：
@@ -19,6 +35,7 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - 如果用户说“先研究、只排查、先方案、不要执行、先别改、只读看看”，先进入只读 / 方案模式。
 - 搜索并阅读相关代码、项目规范、测试和已有接口；不要凭文件名猜。
 - 选择一个执行模式；不确定时先用最轻量模式，再按风险升级。
+- 复杂需求存在关键未决事项时，可在只读 / 方案模式下按需进行规格化、逐轮确认和纵向切片；明确需求和微小修改不要额外触发。
 - 如果要编辑文件，先给 3-6 条计划，并写清每步验证方式；微小修改可以压缩流程，但不能跳过最小验证。
 - 预判文档影响：只要变更可能影响 API、数据结构、配置、状态、业务规则、模块入口、联调方式、运维方式或用户可见行为，就把文档同步列为本次任务的一部分。
 
@@ -47,6 +64,9 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - [code-style.md](references/code-style.md)：实际修改代码、设计公共接口、做代码审查或接收 AI 生成补丁时，补充编码规范、命名和注释要求。
 - [architecture-patterns.md](references/architecture-patterns.md)：需求存在多种算法、外部实现或可扩展变体时，选择 Strategy、Adapter、Registry、State Machine 和 Factory，并识别过度设计。
 - [module-boundary-design.md](references/module-boundary-design.md)：非微小需求开始前，输出模块职责、依赖方向、公共契约和扩展路径。
+- [plan-spec-and-grill.md](references/plan-spec-and-grill.md)：复杂需求在只读 / 方案模式下需要整理 spec、逐轮确认设计决策或拆分纵向 tickets 时读取；不作为普通编码任务的前置流程。
+- [architecture-improvement-review.md](references/architecture-improvement-review.md)：非微小代码改动完成后，检查当前实现是否存在值得改进的架构摩擦；只报告候选，不静默修改。
+- [handoff-and-delivery.md](references/handoff-and-delivery.md)：任务中断、跨 Agent 交接或需要把当前状态交给下一位执行者时读取。
 - [reliability-checklist.md](references/reliability-checklist.md)：涉及外部依赖、并发、事务、重试、回滚或数据兼容时，逐项检查稳定性风险。
 - [readability-review.md](references/readability-review.md)：审查流水账、命名、控制流、隐式状态和新人可理解性。
 - [git-worktree-guardrails.md](references/git-worktree-guardrails.md)：涉及提交、push、分支、worktree、远端同步或用户询问“会提交到哪里”时读取，避免错误目录、错误分支和误推送。
@@ -179,6 +199,7 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - 行为变化优先补测试；没有正确测试缝时，要说明原因并给替代验证。
 - 调试日志必须带唯一前缀，收尾时清掉。
 - 使用 AI 生成代码时，把它当未审查补丁：检查复杂度、接口、测试、文档和可观测性后再合入。
+- 非微小代码改动完成主行为验证后，按需读取 [architecture-improvement-review.md](references/architecture-improvement-review.md)，报告当前代码中值得改进的架构候选；候选必须由用户决定是否另行修改。
 - 代码变更完成后，必须先完成文档影响判断；存在影响时，完成 `neat-freak` 同步和自检后才能宣称任务完成。
 
 ## 完成标准
