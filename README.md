@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-7-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -31,6 +31,7 @@
 | 名字 | 一句话 | 入口 |
 |---|---|---|
 | [**baku-coding-discipline（编码纪律）**](#baku-coding-discipline编码纪律) | 写代码、修 bug、重构、审查时先收束目标和验证标准，避免 AI 乱猜和过度设计 | [SKILL.md](./baku-coding-discipline/SKILL.md) |
+| [**Baku-leader-global（任务书）**](#baku-leader-global任务书) | 把一句话想法拆成可直接交给 agent 执行的目标任务书 | [SKILL.md](./Baku-leader-global/SKILL.md) |
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
 | [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
 | [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
@@ -49,6 +50,7 @@ npx skills add https://github.com/Basic-XYZ/baku-skills
 
 # 精确安装单个 skill
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
+npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-global
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
@@ -172,6 +174,20 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 它适合做全局 skill，因为几乎每个代码仓库都能用；也适合复制进项目 `.agents/skills`，让团队把这套工作纪律和项目代码一起维护。
 
 → [SKILL.md](./baku-coding-discipline/SKILL.md) · [模式路由](./baku-coding-discipline/references/mode-routing.md) · [模块边界](./baku-coding-discipline/references/module-boundary-design.md) · [设计模式](./baku-coding-discipline/references/architecture-patterns.md) · [稳定性清单](./baku-coding-discipline/references/reliability-checklist.md) · [成熟度清单](./baku-coding-discipline/references/maturity-checklist.md)
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>
+
+### Baku-leader-global（任务书）
+
+> *"把一句话的想法，变成 agent 能独立跑完的任务书。"*
+
+这个 skill 用于调研、拆解和编写可直接交给目标模式执行的任务书。它会先实测代码库与环境，必要时联网调研，再集中处理最多 5 个真正会改变任务书的问题，最后产出不超过 4000 字符、包含边界、验收、防作弊和断点续跑机制的 `/goal` 文本。
+
+→ [SKILL.md](./Baku-leader-global/SKILL.md)
 
 </td></tr>
 </table>
@@ -316,6 +332,9 @@ baku-skills/
 │   ├── SKILL.md
 │   ├── references/
 │   └── scripts/
+├── Baku-leader-global/
+│   ├── SKILL.md
+│   └── references/
 ├── baku-design-system/
 │   ├── SKILL.md
 │   ├── brand-dna.md
@@ -343,7 +362,7 @@ baku-skills/
 └── package.json
 ```
 
-新增 skill 时，优先保持这个结构。新增目录和 frontmatter `name` 默认使用 `baku-` 前缀；`codex-history-recovery` 是早期例外，保持原名不改。不要把多个 skill 混在一个目录里，也不要把整个仓库包装成一个 skill。
+新增 skill 时，优先保持这个结构。新增目录和 frontmatter `name` 默认使用 `baku-` 前缀；`Baku-leader-global` 和 `codex-history-recovery` 是已确认的命名例外。不要把多个 skill 混在一个目录里，也不要把整个仓库包装成一个 skill。
 
 ---
 

@@ -7,7 +7,7 @@
 #### Personal Agent Skills extracted from real workflows
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-7-10B981?style=for-the-badge)](#skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 </div>
@@ -19,6 +19,7 @@ This repository follows a flat skill layout similar to `khazix-skills`: each ski
 | Name | Summary |
 |---|---|
 | [**baku-coding-discipline**](./baku-coding-discipline/SKILL.md) | Engineering discipline for coding, debugging, refactoring, review, and AI-generated code |
+| [**Baku-leader-global**](./Baku-leader-global/SKILL.md) | Turn a one-line idea into a self-contained task brief for an AI agent |
 | [**baku-design-system**](./baku-design-system/SKILL.md) | Build Baku-branded HTML pages, social cards, and a personal virtual avatar |
 | [**baku-illustrations**](./baku-illustrations/SKILL.md) | Generate Baku-style Chinese article illustrations and shot lists |
 | [**baku-mind-cleaner**](./baku-mind-cleaner/SKILL.md) | Turn messy requests, tasks, and dependencies into categories, priorities, and one immediate next action |
@@ -35,6 +36,7 @@ npx skills add https://github.com/Basic-XYZ/baku-skills
 
 # Install one skill directly
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
+npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-global
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
@@ -82,6 +84,9 @@ baku-skills/
 │   ├── SKILL.md
 │   ├── references/
 │   └── scripts/
+├── Baku-leader-global/
+│   ├── SKILL.md
+│   └── references/
 ├── baku-design-system/
 │   ├── SKILL.md
 │   ├── brand-dna.md
@@ -111,4 +116,4 @@ baku-skills/
 └── package.json
 ```
 
-For new skills, keep one top-level directory per skill and use the `baku-` prefix for both the directory and frontmatter `name`. `codex-history-recovery` is an early exception and keeps its existing name.
+For new skills, keep one top-level directory per skill and use the `baku-` prefix for both the directory and frontmatter `name`. `Baku-leader-global` and `codex-history-recovery` are confirmed naming exceptions.
