@@ -1,6 +1,6 @@
 ---
 name: baku-coding-discipline
-description: 写代码、修 bug、重构、审查实现和接收 AI 生成代码时的工程纪律入口 skill。用于实现功能、修改代码、定位故障、性能回归、设计接口、评估重构、处理技术债、做代码审查、降低复杂度、要求“别越改越复杂”，或要求先研究、只排查、先方案、不要执行时。代码变更完成后必须判断并维护受影响的项目文档；涉及文档时联动 neat-freak。融合 Karpathy 编码纪律、TDD / Diagnose / Review / Refactor Plan 工作流，以及工程成熟度门禁；相关 skill 缺失时先尝试安装，无法安装时使用本 skill 内置流程。
+description: 写代码、修 bug、重构、审查实现和接收 AI 生成代码时的工程纪律入口 skill。用于实现功能、修改代码、定位故障、性能回归、设计接口、评估重构、处理技术债、做代码审查、降低复杂度、要求“别越改越复杂”，或要求先研究、只排查、先方案、不要执行时。内置 Spec、Grill、Tickets、深模块设计、领域建模、实现验证、架构复盘、交接和冲突处理规则；代码变更完成后必须判断并维护受影响的项目文档，涉及文档时联动 neat-freak。外部 skill 只提供可选工具增强，不是执行前提。
 ---
 
 # 编码纪律
@@ -17,15 +17,17 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 
 1. **边界与授权**：确认目标、非目标、成功标准、只读边界和副作用授权。
 2. **代码与事实理解**：读取当前代码、测试、规范、接口、数据模型和领域术语。
-3. **方案、Spec 与设计确认**：复杂需求才启用 `to-spec`、`batch-grill-me`、`grill-with-docs`。
-4. **任务拆分与执行切片**：大功能或重构才启用 `to-tickets`，拆成可独立验证的纵向切片。
-5. **代码实现**：按功能、故障或重构模式小步修改，遵守模块、接口、命名和注释门禁。
-6. **测试、审查与质量验证**：运行类型检查、测试和 review，检查 AI 编码反模式和文档影响。
-7. **编码完成后的架构复盘**：非微小改动完成后，按需提出架构改进候选；不自动重构。
-8. **文档、知识与交接收尾**：代码影响文档时联动 `neat-freak`；需要中断或移交时读取 handoff 规则。
-9. **Git、Worktree 与交付核对**：涉及提交、冲突、分支或 push 时读取 Git 护栏。
+3. **方案、Spec 与设计确认**：复杂需求读取 [plan-spec-and-grill.md](references/plan-spec-and-grill.md)，执行内置的规格化和逐轮确认。
+4. **任务拆分与执行切片**：大功能或重构读取 [plan-spec-and-grill.md](references/plan-spec-and-grill.md)，执行内置的纵向 tickets 和依赖拆分。
+5. **代码实现**：读取 [implementation-loop.md](references/implementation-loop.md)，按功能、故障或重构模式小步修改。
+6. **测试、审查与质量验证**：按实现验证规则运行类型检查、测试和 review，检查 AI 编码反模式和文档影响。
+7. **编码完成后的架构复盘**：非微小改动读取 [architecture-improvement-review.md](references/architecture-improvement-review.md)，提出架构改进候选；不自动重构。
+8. **文档、知识与交接收尾**：代码影响文档时联动 `neat-freak`；需要中断或移交时读取 [handoff-and-delivery.md](references/handoff-and-delivery.md)。
+9. **Git、Worktree 与交付核对**：涉及提交、冲突、分支或 push 时读取 [git-worktree-guardrails.md](references/git-worktree-guardrails.md)。
 
 主链路是“理解 → 实现 → 验证 → 收尾”。方案、拆票和架构复盘是受条件控制的辅助环节，不是普通编码任务的固定前置流程。
+
+所有运行期中间产物统一放到项目根目录的 `.baku-coding-discipline/`，按类型分组；不在项目根目录散落 spec、plan、ticket、报告、诊断脚本或 handoff。具体目录和生命周期见 [runtime-artifacts.md](references/runtime-artifacts.md)。
 
 ## 第一步
 
@@ -63,10 +65,14 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - [ai-coding-antipatterns.md](references/ai-coding-antipatterns.md)：写业务逻辑、错误处理、测试、调试修复或审查 AI 生成代码时，识别静默 fallback、catch-all、弱测试、假实现和调试日志误删。
 - [code-style.md](references/code-style.md)：实际修改代码、设计公共接口、做代码审查或接收 AI 生成补丁时，补充编码规范、命名和注释要求。
 - [architecture-patterns.md](references/architecture-patterns.md)：需求存在多种算法、外部实现或可扩展变体时，选择 Strategy、Adapter、Registry、State Machine 和 Factory，并识别过度设计。
+- [deep-module-design.md](references/deep-module-design.md)：模块、接口、深度、seam、adapter、leverage、locality、删除测试、依赖类别和替代接口设计。
+- [domain-modeling.md](references/domain-modeling.md)：主动维护领域术语、具体场景、代码对照、CONTEXT.md 和 ADR。
 - [module-boundary-design.md](references/module-boundary-design.md)：非微小需求开始前，输出模块职责、依赖方向、公共契约和扩展路径。
 - [plan-spec-and-grill.md](references/plan-spec-and-grill.md)：复杂需求在只读 / 方案模式下需要整理 spec、逐轮确认设计决策或拆分纵向 tickets 时读取；不作为普通编码任务的前置流程。
+- [implementation-loop.md](references/implementation-loop.md)：从 spec / tickets 到实现的纵向循环、持续验证、最终 review 和提交边界。
 - [architecture-improvement-review.md](references/architecture-improvement-review.md)：非微小代码改动完成后，检查当前实现是否存在值得改进的架构摩擦；只报告候选，不静默修改。
 - [handoff-and-delivery.md](references/handoff-and-delivery.md)：任务中断、跨 Agent 交接或需要把当前状态交给下一位执行者时读取。
+- [runtime-artifacts.md](references/runtime-artifacts.md)：所有运行期 spec、plan、ticket、grill、架构、handoff、诊断和报告的隐藏目录及分组规则。
 - [reliability-checklist.md](references/reliability-checklist.md)：涉及外部依赖、并发、事务、重试、回滚或数据兼容时，逐项检查稳定性风险。
 - [readability-review.md](references/readability-review.md)：审查流水账、命名、控制流、隐式状态和新人可理解性。
 - [git-worktree-guardrails.md](references/git-worktree-guardrails.md)：涉及提交、push、分支、worktree、远端同步或用户询问“会提交到哪里”时读取，避免错误目录、错误分支和误推送。
@@ -144,7 +150,9 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 
 ## 相关 Skill 与安装
 
-这些外部 skill 是增强路径，不是本包的硬依赖。开始任务时先做一次轻量解析：
+本节只描述可选外部增强，不是本 skill 的执行依赖。
+
+本 skill 已内置下列能力，默认直接读取本地 reference 执行，不因外部 skill 缺失而停止：
 
 - `karpathy-guidelines`：所有编码任务的底线纪律；先想清楚、简单优先、外科手术式修改、目标驱动验证。
 - `mattpocock-skills:tdd` 或 `tdd`：新功能和行为变化。
@@ -153,26 +161,30 @@ description: 写代码、修 bug、重构、审查实现和接收 AI 生成代�
 - `mattpocock-skills:review` 或本地 review 能力：审查分支、PR、工作区 diff 或 AI 生成代码。
 - `neat-freak`：代码变更影响项目文档、接口契约、架构说明、运行手册、交接文档或文档目录时强制联动；负责文档盘点、同步、自检和摘要。
 
-解析规则：
+使用规则：
 
-- 如果相关 skill 已安装并被运行时暴露，按模式叠加使用；本 skill 负责统一目标、边界、门禁和最终汇报。
-- 如果相关 skill 未安装，但运行时有 skill 安装器或当前仓库的 `skills` CLI 可用，优先主动安装缺失 skill。安装前确认来源仓库、skill 名称、安装范围和是否会修改全局环境；用户已明确要求自动安装时，可以直接执行最小安装。
-- 如果当前处于只读 / 方案模式，不要安装 skill、插件或依赖；只允许报告缺失项和建议的安装命令。
-- 如果不能安装、网络不可用、权限不足或安装风险不清楚，不要编造外部 skill 的行为。改用本文件和 `references/` 中的内置流程，并在最终回复里说明采用了内置流程。
-- 如果用户显式点名另一个 skill，尊重用户点名；本 skill 只负责统一工程纪律和门禁。
-- 当文档变更触发 `neat-freak` 时，遵守 `neat-freak` 的完整盘点和自检要求；若该 skill 不可用，使用本节文档同步门禁作为最低兜底，并在最终结果中说明。
+- 外部 skill 只有在用户显式点名、需要其专属工具集，或用户要求保持与上游流程一致时才叠加。
+- 外部 skill 与本地规则冲突时，优先遵守用户要求、项目规则和本 skill 的安全边界。
+- 只读 / 方案模式禁止为了补齐外部 skill 而安装插件、依赖或写入 issue。
+- 相关外部 skill 不可用时，直接使用本 skill 的完整内置流程，不得只报告“缺少 skill”。
+- 文档变更仍必须联动 `neat-freak`；其知识索引能力见该 skill 内置的 `knowledge-indexing.md`。
 
 需要安装来源、命令或回退策略细节时，读取 [related-skills.md](references/related-skills.md)。
 
 ## 内置纪律
 
-即使外部 skill 不可用，也必须内置执行这些纪律：
+以下纪律无论外部 skill 是否安装都必须执行：
 
 - Karpathy 底线：先说清假设和困惑；用最少代码解决问题；只改必须改的地方；先定义成功标准再验证。
 - TDD 底线：行为变化优先通过公共接口验证；一次只做一个纵向切片；不要先批量写完所有测试再批量实现。
 - Diagnose 底线：先建立可重复反馈循环；确认复现的是用户描述的问题；提出可证伪假设；只加能区分假设的观测；修复后补回归验证并清理调试代码。
 - Refactor 底线：先确认 ROI、范围和不改什么；拆成每步可工作的微小变更；迁移完成后删除本次制造的旧路径和兼容债。
 - Review 底线：按规范和需求两轴看 diff；先报风险和文件位置，再做摘要；区分确定 bug、风险、风格建议和测试缺口。
+- Deep module 底线：优先小接口承载更多行为；用删除测试判断抽象是否真正减少复杂度；接口是调用方和测试的共同测试面。
+- Domain modeling 底线：术语冲突要澄清，模糊词要具体化，代码与领域模型冲突要报告；稳定且难逆的取舍才记录 ADR。
+- Spec / Grill / Tickets 底线：事实由 Agent 查询，决策由用户确认；tickets 以可验证行为纵向切片；大范围机械迁移使用 expand-contract。
+- Architecture review 底线：编码完成后可以主动发现架构摩擦，但只能提出候选，不能在当前任务中偷偷重构。
+- Handoff 底线：交接只记录继续工作所需的事实、证据、决策、下一步和风险，不重复已有文档，不泄露敏感信息。
 
 ## 交付护栏
 

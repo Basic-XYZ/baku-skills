@@ -2,7 +2,7 @@
 
 用这个文件把编码任务路由到最小合适流程。一次任务只选一个主模式，除非用户明确要求组合。
 
-如果 `tdd`、`diagnose`、`review`、`request-refactor-plan` 或 `karpathy-guidelines` 已安装，可以叠加使用。未安装时，不要停在“缺少 skill”；按下面的内置流程继续执行。
+本 skill 的 reference 是默认执行规则，已经内置 TDD、Diagnose、Review、Refactor Plan、Spec、Grill、Tickets、深模块设计、领域建模、架构复盘、交接和冲突处理。外部同名 skill 只有在用户显式点名或需要专属工具集时才叠加；不可用时直接按内置流程执行。
 
 写业务逻辑、错误处理、测试、调试修复或审查 AI 生成代码时，额外读取 [ai-coding-antipatterns.md](ai-coding-antipatterns.md) 作为反模式检查。
 
@@ -34,7 +34,7 @@ UI、前端、原型、视觉还原或设计系统任务仍按本文件选择主
 - 读代码、配置、文档、测试和历史 diff。
 - 查日志、读错误输出、读构建产物元数据。
 - 运行只读查询和只读检查，例如 `rg`、`ls`、`sed -n`、`git status`、`git diff`、`git log`、`git show`。
-- 写方案文档、排查报告或变更计划，但必须让文件名和内容清楚表明它是方案，不是实现。
+- 写方案文档、排查报告或变更计划，但必须放到 `.baku-coding-discipline/` 对应分组中，并让文件名和内容清楚表明它是方案，不是实现。
 
 禁止：
 

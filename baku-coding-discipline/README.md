@@ -4,7 +4,7 @@
 
 这个 skill 有意保持流程化。它不会往你的代码库里引入框架；它约束 Agent 如何思考、编辑、验证和汇报。
 
-当 Matt Pocock skills 或 Karpathy 风格编码准则已经安装时，它可以叠加使用这些相关 skill。如果缺失，Agent 应该在运行时允许的情况下尝试安装准确缺失的 skill；如果无法安装，本包也已经内置核心工作流规则，可以继续执行。
+Spec、Grill、Tickets、深模块设计、领域建模、实现验证、架构复盘、交接和冲突处理等核心规则已经内置在本包的 `references/` 中。Matt Pocock skills 和 Karpathy 风格编码准则只作为可选增强；未安装时不影响本包执行。
 
 它还轻量吸收了 Loom 这类 workflow harness 的 delivery guard 思想：Agent 必须跟踪当前权威来源、证据和停止条件。这个 skill 不创建状态目录，也不引入独立协议运行时；这些护栏保留在 Agent 的执行纪律和最终汇报里。
 
@@ -20,6 +20,7 @@
 - 约束编码规范、命名、注释和公共接口可维护性
 - 设计多模块需求、模块边界、稳定性和扩展点
 - 代码变更后判断并同步受影响的项目文档
+- 将 spec、plan、ticket、诊断、架构报告和 handoff 等运行期产物统一放入 `.baku-coding-discipline/`
 - 提交、push、分支归属、worktree 和远端同步前的安全核对
 - 先研究、只排查、先方案、不要执行的只读任务
 - UI、前端实现、原型、视觉还原或设计系统相关编码任务
@@ -40,7 +41,7 @@
 - 代码、配置、SQL、接口、状态或用户可见行为变更后，必须判断是否影响 README、接口契约、架构说明、运行手册或交接文档。
 - 如果项目文档受影响，使用 `neat-freak` 做最小必要同步；如果无影响，最终说明检查范围和理由。
 - 涉及提交、push、worktree 或分支归属时，先确认仓库根目录、当前分支、upstream、工作区状态和提交范围。
-- 先解析相关 skill：已安装就使用，安全且支持安装时就安装，否则回退到内置规则。
+- 先读取本包的内置 reference；只有用户显式点名、需要外部专属工具集或要求与上游流程一致时，才叠加外部 skill。
 - 优先用满足可观察行为的最小实现。
 - 每一行改动都能追溯到用户请求或验证需要。
 - 用最快的相关测试、类型检查、lint、fixture 或手动检查验证。
@@ -110,6 +111,13 @@ ln -s /path/to/baku-coding-discipline ~/.agents/skills/baku-coding-discipline
 │   ├── ai-coding-antipatterns.md
 │   ├── code-style.md
 │   ├── frontend-ui-work.md
+│   ├── deep-module-design.md
+│   ├── domain-modeling.md
+│   ├── implementation-loop.md
+│   ├── plan-spec-and-grill.md
+│   ├── architecture-improvement-review.md
+│   ├── handoff-and-delivery.md
+│   ├── runtime-artifacts.md
 │   ├── architecture-patterns.md
 │   ├── module-boundary-design.md
 │   ├── reliability-checklist.md

@@ -1,26 +1,19 @@
-# 相关 Skill 安装参考
+# 可选外部 Skill 参考
 
-这个文件只在需要安装、核对或解释相关 skill 时读取。只读 / 方案模式下不要执行安装命令，只能把命令作为建议列出。
+`baku-coding-discipline` 已内置核心执行规则。本文件只在用户显式点名外部 skill、需要外部专属工具集，或需要核对上游版本时读取。只读 / 方案模式下不要执行安装命令，只能把命令作为建议列出。
 
-## 相关 Skill
+## 内置能力与外部增强
 
-- `karpathy-guidelines`：编码底线纪律，覆盖先思考、简单优先、外科手术式修改和目标驱动验证。
-- `codebase-design`：模块、接口、深度、seam、adapter、leverage、locality 和删除测试；吸收其编码与架构判断，不要求使用完整外部流程。
-- `domain-modeling`：统一领域术语、识别模糊概念、验证领域边界；吸收其命名、数据模型和文档一致性规则。
-- `tdd` 或 `mattpocock-skills:tdd`：功能和行为变更的测试驱动循环。
-- `diagnose` 或 `mattpocock-skills:diagnose`：故障和性能回归的诊断循环。
-- `implement`：小步实现、持续验证和完成后的代码审查；吸收其执行节奏，不吸收自动提交。
-- `request-refactor-plan` 或 `mattpocock-skills:request-refactor-plan`：大范围重构的计划拆分。
-- `review` 或 `mattpocock-skills:review`：分支、PR、diff 和 AI 生成代码审查。
-- `to-spec`：复杂需求在进入实现前整理问题、目标行为、实现决策、测试决策和非目标；只读模式下只生成本地方案，不发布 issue。
-- `batch-grill-me`：存在关键未决设计决策时逐轮确认；只在用户要求或确实需要时使用，不进入普通编码主链路。
-- `grill-with-docs`：需要把领域术语、约束和设计决策一起确认时使用；仅作为方案模式的可选增强。
-- `to-tickets`：把已确认的 spec 或计划拆成可独立验证的纵向 tickets，并声明阻塞关系；只读模式下只输出草案。
-- `improve-codebase-architecture`：代码改动完成后扫描架构摩擦并提出改进候选；只报告问题、原因、方案和收益，不自动实施。
-- `resolving-merge-conflicts`：冲突解决和验证；吸收通用 Git 行为，具体 skill 按需叠加。
-- `git-guardrails-claude-code`：Claude 专属 hook 不吸收；通用的提交、分支和 worktree 安全原则由本 skill 内置。
-- `handoff`：中断或跨 Agent 交接时的状态、证据、风险和下一步；按需叠加。
-- `obsidian-vault`：不进入编码纪律；其索引、wikilink、反向链接和知识去重原则已归入 `neat-freak`。
+- 已内置：`karpathy-guidelines`、`codebase-design`、`domain-modeling`、`tdd`、`diagnose`、`implement`、`review`、`to-spec`、`batch-grill-me`、`grill-with-docs`、`to-tickets`、`improve-codebase-architecture`、`resolving-merge-conflicts`、`handoff` 和通用 Git 护栏。
+- `codebase-design`：外部版本提供设计两次等辅助流程；本地版本已内置深模块、接口、seam、adapter、删除测试和测试策略。
+- `domain-modeling`：外部版本提供领域模型文件格式；本地版本已内置术语挑战、场景验证、代码对照、CONTEXT.md 和 ADR 门槛。
+- `implement`：外部版本提供实现入口；本地版本已内置纵向循环、持续验证和完成后的 review，不自动 commit。
+- `to-spec`、`batch-grill-me`、`grill-with-docs`、`to-tickets`：本地版本已内置方案、逐轮决策和 tickets 流程；外部版本只在需要其平台发布或专属工具时叠加。
+- `improve-codebase-architecture`：本地版本已内置热点扫描、架构候选、设计两次和用户确认边界；不生成外部 HTML 报告。
+- `resolving-merge-conflicts`：本地 Git reference 已内置冲突理解、逐块解决和验证规则。
+- `git-guardrails-claude-code`：Claude 专属 hook 保持独立；通用 Git 安全原则已内置。
+- `handoff`：本地已内置交接模板、证据、建议 skill、风险和敏感信息脱敏。
+- `obsidian-vault`：不进入编码纪律；索引、wikilink、反向链接和知识去重原则归入 `neat-freak`。
 - `edit-article`：不进入编码纪律，保持独立。
 
 ## 安装来源
