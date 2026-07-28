@@ -1,4 +1,4 @@
 interface:
-  display_name: "baku-illustrations"
-  short_description: "Baku supporting illustrations with handdrawn and 3D modes."
+  display_name: "Baku illustrations"
+  short_description: "生成中文中心配图、解释图、流程图和图表插画，支持手绘与 3D 材质模式。"
   default_prompt: "使用 $baku-illustrations 为这篇内容设计 shot list，并生成 Baku 风格中心配图。"
