@@ -34,12 +34,12 @@ Spec、Grill、Tickets、深模块设计、领域建模、实现验证、架构�
 - 用户要求只读或先方案时，禁止改代码、跑有副作用命令或顺手修复。
 - 猜测前先读相关代码、测试和项目规范。
 - 为任务选择一个主模式。
-- 非微小需求先输出模块职责和依赖方向；不得默认“一个需求 = 一个文件”，也不得把多个需求堆进一个业务文件。
+- 新增模块或改变职责、契约和依赖时说明边界；普通局部修改不强制画图，不按行数、文件数或 Bean 数量决定拆分。
 - 存在多种算法、外部实现或扩展变体时，评估 Strategy、Policy、State Machine、Adapter、Registry 和 Factory；禁止为炫技套模式。
 - 涉及外部依赖时检查超时、重试、幂等、并发、事务、部分失败、回滚和兼容策略。
 - 主流程不得写成混合校验、I/O、转换和副作用的流水账。
 - 代码、配置、SQL、接口、状态或用户可见行为变更后，必须判断是否影响 README、接口契约、架构说明、运行手册或交接文档。
-- 如果项目文档受影响，使用 `neat-freak` 做最小必要同步；如果无影响，最终说明检查范围和理由。
+- 如果项目文档受影响，优先使用 `neat-freak` 做最小必要同步；不可用时按主 skill 内置文档流程执行。如果无影响，简述检查范围和理由。
 - 涉及提交、push、worktree 或分支归属时，先确认仓库根目录、当前分支、upstream、工作区状态和提交范围。
 - 先读取本包的内置 reference；只有用户显式点名、需要外部专属工具集或要求与上游流程一致时，才叠加外部 skill。
 - 优先用满足可观察行为的最小实现。
@@ -110,6 +110,7 @@ ln -s /path/to/baku-coding-discipline ~/.agents/skills/baku-coding-discipline
 ├── references/
 │   ├── ai-coding-antipatterns.md
 │   ├── code-style.md
+│   ├── code-quality-review.md
 │   ├── frontend-ui-work.md
 │   ├── deep-module-design.md
 │   ├── domain-modeling.md
@@ -131,7 +132,11 @@ ln -s /path/to/baku-coding-discipline ~/.agents/skills/baku-coding-discipline
     └── validate.py
 ```
 
-`SKILL.md` 是入口。`references/` 放更长的路由规则和成熟度门禁，Agent 只有在任务需要时再加载。
+`SKILL.md` 是入口。`references/` 放更长的路由规则、代码质量审查和成熟度门禁，Agent 只有在任务需要时再加载。
+
+非微小代码改动完成主行为验证后，使用 `references/code-quality-review.md` 做一次提交前质量审查。它会单独检查正确性、职责、契约、失败处理、测试质量、可读性和交付状态；它不把架构候选自动变成重构，也不把推送或部署当成运行验证。
+
+质量检查按风险触发：转换检查字段、精度和输入副作用；查询检查 N+1、分页和无界读取；异步检查重复、乱序和终态；资源检查释放及取消传播。纯重构用前后均通过的特征测试保护行为。最终 diff 默认由当前 Agent 单独复核，不自动委派，不强制输出整套状态标签或架构候选。
 
 ## 校验
 

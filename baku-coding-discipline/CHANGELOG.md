@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- 精简入口重复架构规则，将 Service 所有权、注入和兼容门面判断集中到模块边界 reference，移除固定入口数量和强制删除转发层要求。
+- 增加风险触发的数据转换、查询、异步及资源检查；区分行为变化与纯重构测试，要求既有失败归因有证据。
+- 取消机械计划、假设数量、重复确认和强制候选输出；最终 diff 默认由当前 Agent 复核，验证与汇报按风险裁剪。
+- 文档同步移除个人绝对路径，补齐 neat-freak 缺失时的内置回退，并校验运行期目录 reference。
+- 增加独立的代码质量审查 reference：覆盖需求正确性、职责复杂度、跨边界契约、失败处理、测试质量、注释和交付状态；明确 `PUSHED`、`DEPLOYED` 与 `RUNTIME_VERIFIED` 的区别。
+- 将代码质量审查接入实现循环、模式路由和 skill 包校验，并补齐 validator 对核心 reference 文件的检查。
 - 将 Matt Pocock 的深模块设计、领域建模、Spec / Grill / Tickets、实现验证、架构复盘、交接和冲突处理核心规则真正内置到 references；外部 skill 改为可选增强。
 - 增加九阶段执行分组，明确方案、拆票、架构复盘、文档收尾和 Git 交付的触发边界。
 - 统一运行期产物目录为项目根目录的 `.baku-coding-discipline/`，按 spec、plan、ticket、grill、架构、handoff 和诊断分组。
