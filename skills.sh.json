@@ -21,10 +21,8 @@
       "title": "工作流",
       "description": "用于本地维护、思路整理和个人执行推进的实用工作流 skill。",
       "skills": [
-        "baku-skill-manager",
         "baku-mind-cleaner",
-        "Baku-leader-global",
-        "codex-history-recovery"
+        "Baku-leader-global"
       ]
     }
   ]

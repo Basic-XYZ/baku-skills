@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+"""Validate structural integrity, link symmetry, and secret hygiene of baku-coding-discipline."""
+
 from __future__ import annotations
 
 import re
@@ -13,26 +15,11 @@ REQUIRED_FILES = [
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "references/ai-coding-antipatterns.md",
-    "references/architecture-improvement-review.md",
-    "references/architecture-patterns.md",
-    "references/code-style.md",
-    "references/code-quality-review.md",
-    "references/deep-module-design.md",
-    "references/domain-modeling.md",
-    "references/frontend-ui-work.md",
-    "references/git-worktree-guardrails.md",
-    "references/handoff-and-delivery.md",
-    "references/implementation-loop.md",
-    "references/mode-routing.md",
-    "references/maturity-checklist.md",
-    "references/module-boundary-design.md",
-    "references/plan-spec-and-grill.md",
-    "references/readability-review.md",
-    "references/related-skills.md",
-    "references/reliability-checklist.md",
-    "references/runtime-artifacts.md",
+    "references/design-and-boundaries.md",
+    "references/verification-and-review.md",
+    "references/git-hygiene.md",
     "scripts/check_code_complexity.py",
+    "scripts/validate.py",
 ]
 SECRET_PATTERNS = [
     re.compile(r"gh[oprsu]_[A-Za-z0-9_]{20,}"),
@@ -42,116 +29,6 @@ SECRET_PATTERNS = [
 ]
 LOCAL_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 REFERENCE_LINK = re.compile(r"\[[^\]]+\]\(references/([^)#]+)(?:#[^)]+)?\)")
-REQUIRED_TEXT = {
-    "SKILL.md": [
-        "## 相关 Skill 与安装",
-        "## 内置纪律",
-        "## 交付护栏",
-        "## 文档同步门禁（代码变更后的强制步骤）",
-        "## 完成标准",
-        "ai-coding-antipatterns.md",
-        "code-style.md",
-        "code-quality-review.md",
-        "只读 / 方案",
-        "frontend-ui-work.md",
-        "git-worktree-guardrails.md",
-        "neat-freak",
-        "已检查文档影响",
-        "不能结束的情况",
-    ],
-    "references/ai-coding-antipatterns.md": [
-        "## 禁止静默 fallback",
-        "## 禁止业务 catch-all",
-        "## 测试必须能发现缺陷",
-        "## 禁止硬编码查找表实现",
-        "## 调试日志生命周期",
-    ],
-    "references/architecture-patterns.md": [
-        "## 使用时机",
-        "Strategy / Policy",
-        "Adapter / Integration",
-        "Registry",
-        "## 反模式",
-    ],
-    "references/code-style.md": [
-        "## 优先级",
-        "## 局部风格",
-        "## 命名与接口",
-        "## 数据模型与实体对象",
-        "字段必须能追溯到数据库列",
-        "实体对象字段应逐字段注释",
-        "## 注释",
-        "需求代码、业务规则",
-        "需求代码缺少必要注释",
-        "## 自动化检查",
-        "## 审查口径",
-    ],
-    "references/code-quality-review.md": [
-        "## 目录",
-        "## 审查目标",
-        "## 审查顺序",
-        "## 跨边界契约卡",
-        "## 风险触发检查",
-        "## 验证状态",
-        "## 问题分级",
-        "## 输出格式",
-        "## 完成条件",
-        "RUNTIME_VERIFIED",
-    ],
-    "references/frontend-ui-work.md": [
-        "## Brief Gate",
-        "## Visual Target Gate",
-        "## Existing Context First",
-        "## Source vs Implementation QA",
-        "## Handoff Evidence",
-    ],
-    "references/git-worktree-guardrails.md": [
-        "## 只读核对",
-        "## Worktree 判断",
-        "## 提交前门禁",
-        "## Push 前门禁",
-        "## 禁止行为",
-    ],
-    "references/mode-routing.md": [
-        "## 目录",
-        "## 只读 / 方案",
-        "ai-coding-antipatterns.md",
-        "code-style.md",
-        "frontend-ui-work.md",
-        "只读 / 方案模式优先于所有实现、修复、测试、安装和继续义务",
-        "完成条件",
-        "不能停的位置",
-        "功能 / 行为变更",
-        "故障 / 性能回归",
-        "审查的两个轴",
-    ],
-    "references/maturity-checklist.md": [
-        "## 目录",
-        "## 日常工作的压缩门禁",
-    ],
-    "references/module-boundary-design.md": [
-        "## 目录",
-        "## 开始前输出",
-        "## 依赖方向",
-        "## 扩展检查",
-    ],
-    "references/readability-review.md": [
-        "## 主流程",
-        "## 命名与接口",
-        "## 新人可理解性",
-    ],
-    "references/related-skills.md": [
-        "Matt Pocock skills",
-        "Karpathy guidelines",
-        "skills.sh 风格命令",
-    ],
-    "references/reliability-checklist.md": [
-        "## 外部调用",
-        "超时",
-        "幂等",
-        "## 证据",
-    ],
-}
 
 
 def fail(message: str) -> None:
@@ -189,9 +66,22 @@ def check_skill_frontmatter() -> None:
         fail(f"SKILL.md frontmatter name 必须等于目录名: {expected_name}")
 
 
+def should_skip_link(target: str) -> bool:
+    return (
+        target.startswith("http://")
+        or target.startswith("https://")
+        or target.startswith("mailto:")
+        or target.startswith("#")
+    )
+
+
+def strip_fenced_code(text: str) -> str:
+    return re.sub(r"```[\s\S]*?```", "", text)
+
+
 def check_markdown_links() -> None:
     for path in ROOT.rglob("*.md"):
-        text = read(path)
+        text = strip_fenced_code(read(path))
         for match in LOCAL_LINK.finditer(text):
             target = match.group(1).strip()
             if should_skip_link(target):
@@ -205,13 +95,25 @@ def check_markdown_links() -> None:
                 fail(f"{path.relative_to(ROOT)} 存在失效链接: {target}")
 
 
-def should_skip_link(target: str) -> bool:
-    return (
-        target.startswith("http://")
-        or target.startswith("https://")
-        or target.startswith("mailto:")
-        or target.startswith("#")
-    )
+def check_reference_symmetry() -> None:
+    skill_text = strip_fenced_code(read(ROOT / "SKILL.md"))
+    referenced = {match.group(1) for match in REFERENCE_LINK.finditer(skill_text)}
+    actual = {path.name for path in (ROOT / "references").glob("*.md")}
+
+    unlinked = sorted(actual - referenced)
+    if unlinked:
+        fail(f"references/ 存在未被 SKILL.md 引用的孤立文件: {', '.join(unlinked)}")
+
+    missing = sorted(referenced - actual)
+    if missing:
+        fail(f"SKILL.md 引用了不存在的 reference: {', '.join(missing)}")
+
+
+def check_long_references_have_toc() -> None:
+    for path in (ROOT / "references").glob("*.md"):
+        text = read(path)
+        if len(text.splitlines()) > 100 and "## 目录" not in text:
+            fail(f"{path.relative_to(ROOT)} 超过 100 行但缺少目录")
 
 
 def check_for_obvious_secrets() -> None:
@@ -227,35 +129,10 @@ def check_for_obvious_secrets() -> None:
                 fail(f"{path.relative_to(ROOT)} 可能包含密钥")
 
 
-def check_required_text() -> None:
-    for relative_path, snippets in REQUIRED_TEXT.items():
-        text = read(ROOT / relative_path)
-        missing = [snippet for snippet in snippets if snippet not in text]
-        if missing:
-            fail(f"{relative_path} 缺少必需文本: {', '.join(missing)}")
-
-
-def check_skill_reference_links() -> None:
-    skill_text = read(ROOT / "SKILL.md")
-    referenced = {match.group(1) for match in REFERENCE_LINK.finditer(skill_text)}
-    expected = {path.split("/", 1)[1] for path in REQUIRED_FILES if path.startswith("references/")}
-    missing = sorted(expected - referenced)
-    if missing:
-        fail(f"SKILL.md 未显式引用 reference: {', '.join(missing)}")
-
-
-def check_long_references_have_toc() -> None:
-    for path in (ROOT / "references").glob("*.md"):
-        text = read(path)
-        if len(text.splitlines()) > 100 and "## 目录" not in text:
-            fail(f"{path.relative_to(ROOT)} 超过 100 行但缺少目录")
-
-
 def main() -> None:
     check_required_files()
     check_skill_frontmatter()
-    check_required_text()
-    check_skill_reference_links()
+    check_reference_symmetry()
     check_long_references_have_toc()
     check_markdown_links()
     check_for_obvious_secrets()

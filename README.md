@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-7-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -31,12 +31,10 @@
 | 名字 | 一句话 | 入口 |
 |---|---|---|
 | [**baku-coding-discipline（编码纪律）**](#baku-coding-discipline编码纪律) | 写代码、修 bug、重构、审查时先收束目标和验证标准，避免 AI 乱猜和过度设计 | [SKILL.md](./baku-coding-discipline/SKILL.md) |
-| [**Baku-leader-global（任务书）**](#baku-leader-global任务书) | 把一句话想法拆成可直接交给 agent 执行的目标任务书 | [SKILL.md](./Baku-leader-global/SKILL.md) |
+| [**Baku-leader-global（任务书）**](#baku-leader-global任务书) | 对齐需求、编写或修改 Agent 任务书、验收交付成果 | [SKILL.md](./Baku-leader-global/SKILL.md) |
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
 | [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
 | [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
-| [**baku-skill-manager（Skill 管理）**](#baku-skill-manager-skill-管理) | 统一认领、更新、三方合并、软链接和卸载全局 Agent Skill | [SKILL.md](./baku-skill-manager/SKILL.md) |
-| [**codex-history-recovery（Codex 历史恢复）**](#codex-history-recoverycodex-历史恢复) | 切换账号、API 或 provider 后，检查和恢复 Codex Desktop 本地历史可见性 | [SKILL.md](./codex-history-recovery/SKILL.md) |
 
 ---
 
@@ -54,7 +52,6 @@ npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-glob
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
-npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-recovery
 ```
 
 不带 `--skill` 时，安装器会让你选择要安装的 skill。带 `--skill` 时，会精确安装指定目录，比如 `baku-design-system` 或 `baku-coding-discipline`。
@@ -65,56 +62,6 @@ npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-re
 帮我安装这个 skill：https://github.com/Basic-XYZ/baku-skills/tree/main/<skill-name>
 ```
 
-## 全局 Skill 管理
-
-官方 `npx skills add` 仍然可以作为安装入口。安装完成后，让 Codex 使用 `baku-skill-manager` 认领现有目录：
-
-```bash
-# 在本仓库本地启用 manager CLI（只需执行一次）
-npm link
-
-# 认领官方安装的现有 Skill；默认整理为 .agents 真实目录 + Codex 软链接
-skills adopt --skill <skill-name>
-
-# 如果需要纳入上游更新，显式提供来源
-skills adopt --skill <skill-name> --source <owner/repo>
-
-# 检查和预览更新
-skills status <skill-name>
-skills check <skill-name>
-skills diff <skill-name>
-
-# 更新会保留本地改动；批量更新必须显式 --all
-skills update <skill-name>
-skills update --all
-
-# 挂载到 Claude Code
-skills link <skill-name> --agent claude
-
-# 启动本地 Skill 管理页面
-skills serve
-
-# 从 Codex 本地会话导入结构化 Skill 使用记录（幂等）
-skills usage sync
-```
-
-manager 只管理用户目录下的全局 Skill：
-
-```text
-~/.agents/skills       # 唯一真实安装目录
-~/.codex/skills        # Codex 软链接
-~/.claude/skills       # Claude Code 软链接
-~/.agents/.manager     # registry、source cache、session 和备份
-```
-
-更新不会无脑覆盖本地修改。manager 会保存本地 commit，尝试三方合并；冲突会保留可恢复 session。卸载前会备份本地改动，默认删除所有 Agent 链接和 canonical 安装；备份需要手动清理。
-
-`skills serve` 会启动绑定 `127.0.0.1:43127` 的本地管理页面（可用 `--port` 覆盖）：Skill 按 Codex 本地会话中的累计使用次数降序排列，分组按组内最近 60 天使用次数降序排列，并显示 GitHub/local 来源；页面支持按名称、分组和 local/remote 来源筛选，可修改分组名称、展开/收起分组、批量同步已绑定云端 Skill，以及通过 skills.sh 为本地 Skill 初始化云端来源。更新、批量操作和移除各需确认一次。Codex 使用记录同步、云端批量同步和云端初始化均立即返回并在后台任务中执行，页面刷新后会自动恢复任务状态。`skills usage sync` 会只读扫描 `~/.codex/sessions` 和 `~/.codex/archived_sessions`，导入结构化 Skill 触发事件，不用文件访问时间推断。历史 Manager 手动事件不会计入展示统计。
-
-Codex 个人资料页中的热门 Skill 数字属于账户级分析口径，可能与本地可解析的会话事件不同，manager 不会把两种口径混在一起。
-
-初始化扫描会排除 `.DS_Store`、`.agents`、`.claude`、`.packages`、`.playwright` 和 `.system`，避免把安装器和运行时目录误认成 Skill。
-
 ---
 
 ## Skills
@@ -124,56 +71,38 @@ Codex 个人资料页中的热门 Skill 数字属于账户级分析口径，可�
 <table>
 <tr><td>
 
-### baku-skill-manager（Skill 管理）
-
-> *"只维护一份真实 Skill，让多个 Agent 共享同一个可审计版本。"*
-
-这个 skill 是全局 Skill manager 的自然语言入口。它把官方安装后的目录认领到 `~/.agents/skills`，将 Codex 和 Claude Code 的目录改成软链接，并通过本机 registry/source cache 记录来源、commit、本地改动和更新 session。
-
-它不会猜测未知来源，也不会静默覆盖本地修改。没有准确 GitHub 来源的 Skill 只能作为 `local-only` 管理；确认来源后才允许检查和更新。
-
-→ [SKILL.md](./baku-skill-manager/SKILL.md)
-
-</td></tr>
-</table>
-
-<table>
-<tr><td>
-
 ### baku-coding-discipline（编码纪律）
 
 > *"先把目标、假设和验证标准讲清楚，再写最少的代码。"*
 
-这个 skill 是写代码、修 bug、重构和 review 时的工程纪律入口。它不替项目做架构决策，也不引入框架；它约束 Agent 在动手前先理解上下文、选择最轻的执行模式，并在结束前交代验证结果。
-
-它会优先解析相关 skill：已安装的 Matt Pocock / Karpathy 系列能力可以叠加使用；未安装但运行时支持安装时，应主动安装缺失 skill；不能安装时，则使用本 skill 内置的 TDD、诊断、重构和 review 流程继续执行。
+这个 skill 用于设计接口、实现跨模块功能、修复缺陷、重构、优化性能和审查代码。它会按任务选读设计与边界、验证与评审或 Git 协作指南。纯文案和不改变行为的机械编辑不触发。
 
 **为什么需要它**
 
-AI 写代码最常见的问题不是不会写，而是太容易默默假设、顺手重构、加过度抽象、改到无关文件，最后还没有一个明确的验收标准。这个 skill 把这些风险前置到流程里，让每一行改动都能追溯到用户请求或验证需要。
+AI 写代码最常见的问题不是不会写，而是顺着有缺陷的前提盲目叠补丁、单边改协议却只拿自造 mock 验证、用粗糙布尔状态制造分支迷宫，或者留下静默吞错兜底。这个 skill 把这些工程不变量前置到编码全链路，同时按需加载精简参考，控制上下文开销。
 
 **它会把任务分到几类**
 
-- Tiny Edit：错别字、明显一行配置、小文案，直接最小改动
-- Feature / Behavior Change：新增行为，先定义可观察结果和验证路径
-- Bug / Performance Regression：先复现和定位，再修复和补回归检查
-- Refactor / Architecture Change：先确认收益、范围和回滚边界
-- Review：先列风险和问题，再给摘要
+- 只读 / 方案：要求先分析、只排查、给方案时不改任何代码
+- 缺陷 / 性能诊断：先建立复现或测量基线定根因，禁止未明根因加保护性分支或盲目重试
+- 功能 / 行为变更：先定公共接口与状态边界，按可验证行为切片推进
+- 重构 / 边界收敛：特征测试保护下小步迁移，收尾彻底清理旧路径
+- 代码审查：按「需求契约 × 结构与失败语义」两轴分级输出问题
 
 **怎么触发**
 
 ```text
 修这个 bug，但别越改越复杂
+先排查原因给方案，不要改代码
 帮我 review 这次改动
-按 TDD 加这个行为
-先做一个小范围重构方案
+评估并收敛这个热点模块的边界
 ```
 
 **适合放在哪里**
 
-它适合做全局 skill，因为几乎每个代码仓库都能用；也适合复制进项目 `.agents/skills`，让团队把这套工作纪律和项目代码一起维护。
+它适合做跨仓库通用的全局 skill，也适合复制进项目 `.agents/skills` 与团队代码一起维护。
 
-→ [SKILL.md](./baku-coding-discipline/SKILL.md) · [模式路由](./baku-coding-discipline/references/mode-routing.md) · [模块边界](./baku-coding-discipline/references/module-boundary-design.md) · [设计模式](./baku-coding-discipline/references/architecture-patterns.md) · [稳定性清单](./baku-coding-discipline/references/reliability-checklist.md) · [成熟度清单](./baku-coding-discipline/references/maturity-checklist.md)
+→ [SKILL.md](./baku-coding-discipline/SKILL.md) · [接口与边界设计](./baku-coding-discipline/references/design-and-boundaries.md) · [复现验证与审查](./baku-coding-discipline/references/verification-and-review.md) · [Git 与提交卫生](./baku-coding-discipline/references/git-hygiene.md)
 
 </td></tr>
 </table>
@@ -185,7 +114,7 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 
 > *"把一句话的想法，变成 agent 能独立跑完的任务书。"*
 
-这个 skill 用于调研、拆解和编写可直接交给目标模式执行的任务书。它会先实测代码库与环境，必要时联网调研，再集中处理最多 5 个真正会改变任务书的问题，最后产出不超过 4000 字符、包含边界、验收、防作弊和断点续跑机制的 `/goal` 文本。
+要求先对齐时，它会复述目标、限制和完成标准，等你确认。需要交接时，它会把核实过的事实、授权边界和验收条件写成不超过 4000 字符的 `/goal` 任务书。已有任务要求执行时，直接按授权范围开工；只要求验收时，只读核对交付证据。
 
 → [SKILL.md](./Baku-leader-global/SKILL.md)
 
@@ -268,7 +197,7 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 - 输出 1-9 张 shot list，说明放置位置、核心意思、构图类型和中文标注
 - 生成 16:9 横版暖纸手绘正文配图
 - 使用 Baku 个人 IP 参与核心动作，表达证据链、流程、系统局部、前后对比和方法分层
-- 用 `personal-style-skill-guide.md` 说明别人如何把它复刻成自己的个人风格插图 skill
+- 用 `prompt-template.md` 组织单张配图的提示词
 
 **怎么触发**
 
@@ -279,43 +208,7 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 我也想做自己的插图 skill，参考 baku-illustrations 怎么改
 ```
 
-→ [SKILL.md](./baku-illustrations/SKILL.md) · [风格 DNA](./baku-illustrations/references/style-dna.md) · [复刻指南](./baku-illustrations/references/personal-style-skill-guide.md)
-
-</td></tr>
-</table>
-
-<table>
-<tr><td>
-
-### codex-history-recovery（Codex 历史恢复）
-
-> *"历史不是没了，很多时候只是 provider / model 元数据不一致，侧边栏把它过滤掉了。"*
-
-这个 skill 用来处理 Codex Desktop 本地历史记录的恢复和归档清理。它的核心判断是：`state_5.sqlite` 只是索引 / 缓存，很多线程元数据还会从 `rollout-*.jsonl` 重建，所以修复不能只改 SQLite。
-
-**它会做什么**
-
-- 只读检查 `~/.codex/state_5.sqlite`、active / archived rollout 文件和 provider / model 元数据
-- dry-run 预览 provider / model 同步，不直接写入
-- 同步 SQLite `threads` 表和 rollout JSONL 里的 `session_meta` / `turn_context`
-- 修复恢复后旧线程显示成“刚刚”的时间问题
-- 预览和删除 archived 历史记录，并自动创建回滚备份
-- 从脚本生成的 SQLite / JSONL 备份中恢复
-
-**边界很重要**
-
-它不打印密钥、token、`.env` 或对话正文；不默认修改历史记录的 `cwd`；不删除 active history。涉及写入或归档删除时，必须先 dry-run，并优先让用户关闭 Codex Desktop 后再 apply。
-
-**怎么触发**
-
-```text
-切换 API 后 Codex 历史没了
-帮我看看 Codex Desktop 旧聊天还在不在
-恢复一下 Codex 历史的 provider
-删除归档里的 Codex 历史记录，先 dry-run
-```
-
-→ [SKILL.md](./codex-history-recovery/SKILL.md) · [README](./codex-history-recovery/README.md)
+→ [SKILL.md](./baku-illustrations/SKILL.md) · [风格 DNA](./baku-illustrations/references/style-dna.md) · [提示词模板](./baku-illustrations/references/prompt-template.md)
 
 </td></tr>
 </table>
@@ -324,7 +217,7 @@ AI 写代码最常见的问题不是不会写，而是太容易默默假设、�
 
 ## 仓库结构
 
-这个仓库参考 `khazix-skills` 的 flat layout：一个 skill 一个顶层目录，根目录只放说明、许可证和安装器。
+这个仓库参考 `khazix-skills` 的 flat layout：每个 skill 占一个顶层目录，分组信息由 `skills.sh.json` 维护。
 
 ```text
 baku-skills/
@@ -349,20 +242,13 @@ baku-skills/
 │   └── references/
 ├── baku-mind-cleaner/
 │   └── SKILL.md
-├── codex-history-recovery/
-│   ├── SKILL.md
-│   ├── README.md
-│   ├── agents/
-│   └── scripts/
-├── bin/
-│   └── skills.js
 ├── README.md
 ├── README.en.md
 ├── LICENSE
-└── package.json
+└── skills.sh.json
 ```
 
-新增 skill 时，优先保持这个结构。新增目录和 frontmatter `name` 默认使用 `baku-` 前缀；`Baku-leader-global` 和 `codex-history-recovery` 是已确认的命名例外。不要把多个 skill 混在一个目录里，也不要把整个仓库包装成一个 skill。
+新增 skill 时，目录和 frontmatter `name` 默认使用 `baku-` 前缀，`Baku-leader-global` 是命名例外。不要把多个 skill 混在一个目录里，也不要把整个仓库包装成一个 skill。
 
 ---
 

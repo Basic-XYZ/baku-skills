@@ -6,17 +6,16 @@
 
 中文：
 
-> Baku Skills 是我在真实工作流里沉淀的中文 Agent Skills 仓库，目前包含编码纪律、Baku 设计系统、Baku 正文配图、Codex 历史恢复，支持通过 `npx skills add` 安装到 Codex、Claude Code、Cursor 等 Agent。
+> Baku Skills 是我在真实工作流里沉淀的中文 Agent Skills 仓库，涵盖编码纪律、任务书、品牌设计、正文配图和思路整理，支持通过 `npx skills add` 安装到 Codex、Claude Code、Cursor 等 Agent。
 
 English:
 
-> Baku Skills is a Chinese-first Agent Skills repository for real workflows, currently covering coding discipline, BOSS job hunting, and Codex history recovery, installable through `npx skills add`.
+> Baku Skills is a Chinese-first collection for coding, writing agent briefs, brand design, article illustrations, and task prioritization. Install with `npx skills add`.
 
 ## 安装命令
 
 ```bash
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
-npx skills add https://github.com/Basic-XYZ/baku-skills --skill codex-history-recovery
 ```
 
 ## 中文社区帖
@@ -41,7 +40,10 @@ https://skills.sh/Basic-XYZ/baku-skills
 目前包含：
 
 - `baku-coding-discipline`：约束 AI 写代码时先明确目标、假设和验证标准，减少乱猜、过度设计和无关改动。
-- `codex-history-recovery`：排查和恢复 Codex Desktop 本地历史可见性。
+- `Baku-leader-global`：把想法写成可交给 Agent 执行的任务书。
+- `baku-design-system`：制作品牌页面和图文卡片。
+- `baku-illustrations`：为中文文章设计正文配图。
+- `baku-mind-cleaner`：理清待办，选出最值得先做的一步。
 
 安装示例：
 
@@ -74,7 +76,10 @@ https://skills.sh/Basic-XYZ/baku-skills
 Current skills:
 
 - `baku-coding-discipline`: keeps coding agents scoped, evidence-driven, and verification-oriented. This is the one I recommend installing first.
-- `codex-history-recovery`: helps inspect and recover local Codex Desktop history metadata after provider, model, or account changes.
+- `Baku-leader-global`: turns ideas into actionable agent briefs.
+- `baku-design-system`: builds branded pages and social cards.
+- `baku-illustrations`: creates illustrations for Chinese articles.
+- `baku-mind-cleaner`: prioritizes tasks and identifies the next action.
 
 Install example:
 
@@ -90,9 +95,7 @@ This is not a huge skills collection. I am intentionally keeping it small and ba
 ```text
 I published Baku Skills, a Chinese-first Agent Skills repo for real Codex / Claude Code workflows.
 
-Current skills:
-- baku-coding-discipline: scoped, evidence-driven coding agent workflow
-- codex-history-recovery: local Codex Desktop history recovery
+It covers coding discipline, agent briefs, brand design, article illustrations, and task prioritization.
 
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
 
