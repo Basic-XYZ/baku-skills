@@ -7,7 +7,7 @@
 #### Personal Agent Skills extracted from real workflows
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 </div>
@@ -23,6 +23,7 @@ This repository follows a flat skill layout similar to `khazix-skills`: each ski
 | [**baku-design-system**](./baku-design-system/SKILL.md) | Build Baku-branded HTML pages, social cards, and a personal virtual avatar |
 | [**baku-illustrations**](./baku-illustrations/SKILL.md) | Generate Baku-style Chinese article illustrations and shot lists |
 | [**baku-mind-cleaner**](./baku-mind-cleaner/SKILL.md) | Turn messy requests, tasks, and dependencies into categories, priorities, and one immediate next action |
+| [**baku-cognitive-expander**](./baku-cognitive-expander/SKILL.md) | Agent-agnostic ZPD cognitive expansion with cross-tool recent context harvesting, frozen rubrics, and delayed transfer checks |
 
 ## Install
 
@@ -38,6 +39,7 @@ npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-glob
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
+npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-cognitive-expander
 ```
 
 Ask an agent that supports `SKILL.md` to install a skill directory:
@@ -71,6 +73,13 @@ baku-skills/
 │   └── references/
 ├── baku-mind-cleaner/
 │   └── SKILL.md
+├── baku-cognitive-expander/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── agents/
+│   ├── references/
+│   ├── scripts/
+│   └── tests/
 ├── README.md
 ├── README.en.md
 ├── LICENSE

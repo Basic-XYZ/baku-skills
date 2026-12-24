@@ -19,9 +19,10 @@
     },
     {
       "title": "工作流",
-      "description": "用于本地维护、思路整理和个人执行推进的实用工作流 skill。",
+      "description": "用于本地维护、思路整理、认知拓展和个人执行推进的实用工作流 skill。",
       "skills": [
         "baku-mind-cleaner",
+        "baku-cognitive-expander",
         "Baku-leader-global"
       ]
     }

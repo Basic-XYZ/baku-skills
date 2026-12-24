@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -35,6 +35,7 @@
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
 | [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
 | [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
+| [**baku-cognitive-expander（认知拓展）**](#baku-cognitive-expander认知拓展) | 结合最近发展区与探索预算，主动发现认知盲区并生成带 3 道检验题的拓展文章 | [SKILL.md](./baku-cognitive-expander/SKILL.md) |
 
 ---
 
@@ -52,6 +53,7 @@ npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-glob
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
+npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-cognitive-expander
 ```
 
 不带 `--skill` 时，安装器会让你选择要安装的 skill。带 `--skill` 时，会精确安装指定目录，比如 `baku-design-system` 或 `baku-coding-discipline`。
@@ -155,6 +157,37 @@ AI 写代码最常见的问题不是不会写，而是顺着有缺陷的前提�
 <table>
 <tr><td>
 
+### baku-cognitive-expander（认知拓展）
+
+> *"背景跟人走、不跟单个 Agent 走；顺着最近发展区持续发现真正改变判断的盲区。"*
+
+这个 skill 把「近况采集、统一学习档案、ZPD 教学决策」拆成三层。它内置零依赖只读脚本，按本机白名单从 Orca、Codex、Claude Code、Antigravity、Mira、本地笔记、Git 仓库及未来新 Agent 聚合近期独立活动，过滤噪音并反查反证后生成拓展文章；每篇按 `lesson_id` 冻结 3 道迁移检验题到中性档案目录（默认 `~/.baku-cognitive-expander/`，支持重定向到个人知识库），支持跨 Agent 批改、幂等计分与延迟无提示迁移掌握判定。
+
+**它会做什么**
+
+- 用 `scripts/harvest_context.py` 安全采集跨工具近期独立判断信号（7→30 天自适应、跨源去重、密钥脱敏、≤ 4 KiB 预算与覆盖缺口报告）
+- 用 `scripts/learning_state.py` 维护独立于宿主的学习档案、概念级难度游标、`lesson_id` 冻结判准与到期复习队列
+- 严守读写分权：查看档案严格只读，未授权不写文件、不扫凭据与原始混合日志
+- 每篇只推进一个核心判断，附带“主张→来源→原文位置→支持程度”引用契约与 Q1 辨析 / Q2 换域迁移 / Q3 单条件翻转三题
+- 即时 3/3 进入 `awaiting_transfer` 待复习，通过延迟无提示迁移后才标记 `mastered`
+
+**怎么触发**
+
+```text
+结合我最近的跨工具近况，写一篇今天的认知拓展文章
+这是我对上次 3 个检验题的回答：1... 2... 3...
+只读查看我的认知拓展档案和到期复习队列
+把我的探索偏好调成多看产品定价和组织决策，少看纯算法
+```
+
+→ [SKILL.md](./baku-cognitive-expander/SKILL.md) · [ZPD 选题与检验细则](./baku-cognitive-expander/references/zpd-method.md) · [跨 Agent 采集协议](./baku-cognitive-expander/references/context-sources.md) · [统一学习档案](./baku-cognitive-expander/references/learning-log.md)
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>
+
 ### baku-design-system（Baku 设计系统）
 
 > *"把颜色、字体、页面模板和虚拟形象收束成同一个人的视觉语言。"*
@@ -242,6 +275,13 @@ baku-skills/
 │   └── references/
 ├── baku-mind-cleaner/
 │   └── SKILL.md
+├── baku-cognitive-expander/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── agents/
+│   ├── references/
+│   ├── scripts/
+│   └── tests/
 ├── README.md
 ├── README.en.md
 ├── LICENSE
