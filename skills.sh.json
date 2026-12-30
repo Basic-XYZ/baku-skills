@@ -11,10 +11,9 @@
     },
     {
       "title": "设计",
-      "description": "用于 Baku 品牌页面、图文卡片、个人虚拟形象和文章配图的 skill。",
+      "description": "用于 Baku 品牌页面、图文卡片和个人虚拟形象的 skill。",
       "skills": [
-        "baku-design-system",
-        "baku-illustrations"
+        "baku-design-system"
       ]
     },
     {

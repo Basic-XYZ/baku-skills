@@ -7,7 +7,7 @@
 #### 我自己在真实工作流里跑过、觉得值得留下的 Agent Skills
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#skills)
 [![skills.sh](https://skills.sh/b/Basic-XYZ/baku-skills)](https://skills.sh/Basic-XYZ/baku-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
@@ -33,7 +33,6 @@
 | [**baku-coding-discipline（编码纪律）**](#baku-coding-discipline编码纪律) | 写代码、修 bug、重构、审查时先收束目标和验证标准，避免 AI 乱猜和过度设计 | [SKILL.md](./baku-coding-discipline/SKILL.md) |
 | [**Baku-leader-global（任务书）**](#baku-leader-global任务书) | 对齐需求、编写或修改 Agent 任务书、验收交付成果 | [SKILL.md](./Baku-leader-global/SKILL.md) |
 | [**baku-design-system（Baku 设计系统）**](#baku-design-systembaku-设计系统) | 用 Baku 的品牌 DNA 构建 HTML 页面、图文卡片和个人虚拟形象 | [SKILL.md](./baku-design-system/SKILL.md) |
-| [**baku-illustrations（Baku 正文配图）**](#baku-illustrationsbaku-正文配图) | 为中文文章生成 Baku 个人风格的正文配图和 shot list | [SKILL.md](./baku-illustrations/SKILL.md) |
 | [**baku-mind-cleaner（思路整理）**](#baku-mind-cleaner思路整理) | 把混乱需求、事项和依赖拆成分类、优先级和一个可立刻执行的小动作 | [SKILL.md](./baku-mind-cleaner/SKILL.md) |
 | [**baku-cognitive-expander（认知拓展）**](#baku-cognitive-expander认知拓展) | 结合最近发展区与探索预算，主动发现认知盲区并生成带 3 道检验题的拓展文章 | [SKILL.md](./baku-cognitive-expander/SKILL.md) |
 
@@ -51,7 +50,6 @@ npx skills add https://github.com/Basic-XYZ/baku-skills
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-coding-discipline
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill Baku-leader-global
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-design-system
-npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-illustrations
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-mind-cleaner
 npx skills add https://github.com/Basic-XYZ/baku-skills --skill baku-cognitive-expander
 ```
@@ -215,37 +213,6 @@ AI 写代码最常见的问题不是不会写，而是顺着有缺陷的前提�
 </td></tr>
 </table>
 
-<table>
-<tr><td>
-
-### baku-illustrations（Baku 正文配图）
-
-> *"把文章里的判断、流程和证据链，画成像 Baku 工作台上长出来的正文配图。"*
-
-这个 skill 面向中文文章、博客、知识库、教程和复盘的正文配图。它借鉴 `ian-xiaohei-illustrations` 的结构，但 Baku 版本把角色、颜色、线条质感、prompt 模板和 QA 标准全部换成了自己的个人风格。
-
-**它会做什么**
-
-- 先读文章，找出真正值得配图的认知锚点，而不是平均配图
-- 输出 1-9 张 shot list，说明放置位置、核心意思、构图类型和中文标注
-- 生成 16:9 横版暖纸手绘正文配图
-- 使用 Baku 个人 IP 参与核心动作，表达证据链、流程、系统局部、前后对比和方法分层
-- 用 `prompt-template.md` 组织单张配图的提示词
-
-**怎么触发**
-
-```text
-用 Baku 风格给这篇文章出一组配图建议
-帮我生成 3 张正文配图
-把这段工程复盘画成 Baku 工作台风格插图
-我也想做自己的插图 skill，参考 baku-illustrations 怎么改
-```
-
-→ [SKILL.md](./baku-illustrations/SKILL.md) · [风格 DNA](./baku-illustrations/references/style-dna.md) · [提示词模板](./baku-illustrations/references/prompt-template.md)
-
-</td></tr>
-</table>
-
 ---
 
 ## 仓库结构
@@ -264,12 +231,6 @@ baku-skills/
 ├── baku-design-system/
 │   ├── SKILL.md
 │   ├── brand-dna.md
-│   ├── agents/
-│   ├── assets/
-│   └── references/
-├── baku-illustrations/
-│   ├── SKILL.md
-│   ├── README.md
 │   ├── agents/
 │   ├── assets/
 │   └── references/
